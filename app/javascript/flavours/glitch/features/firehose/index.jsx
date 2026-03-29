@@ -213,7 +213,7 @@ const Firehose = ({ feedType, multiColumn }) => {
     );
   }
 
-  const canViewSelectedFeed = canViewFeed(signedIn, permissions, feedType === 'community' ? localLiveFeedAccess : remoteLiveFeedAccess);
+  const canViewSelectedFeed = canViewFeed(signedIn, permissions, feedType === 'community' ? localLiveFeedAccess : feedType === 'bubble' ? bubbleLiveFeedAccess : remoteLiveFeedAccess);
 
   const disabledTimelineMessage = (
     <FormattedMessage
@@ -223,9 +223,10 @@ const Firehose = ({ feedType, multiColumn }) => {
   );
 
   const canViewLocalFeed = canViewFeed(signedIn, permissions, localLiveFeedAccess);
+  const canViewBubbleFeed = canViewFeed(signedIn, permissions, bubbleLiveFeedAccess);
   const canViewRemoteFeed = canViewFeed(signedIn, permissions, remoteLiveFeedAccess);
 
-  const canOnlyViewSingleFeed = canViewLocalFeed !== canViewRemoteFeed;
+  const canOnlyViewSingleFeed = (canViewLocalFeed + canViewBubbleFeed + canViewRemoteFeed) == 1;
 
   const title = canOnlyViewSingleFeed
     ? intl.formatMessage(messages.title_singular_redesign)
