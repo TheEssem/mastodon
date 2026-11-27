@@ -52,3 +52,4 @@ en:
       title: New reaction
   settings:
     flavours: Flavours
+    flavours_hint_html: Other interface variants are available in the <a href="%{path}">flavours</a> section of the settings
