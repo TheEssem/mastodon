@@ -11,24 +11,18 @@ class GifService
       GifService::Klipy.new(
         configuration.klipy[:api_key]
       )
-    elsif configuration.tenor[:api_key].present?
-      GifService::Tenor.new(
-        configuration.tenor[:api_key]
-      )
     else
       raise NotConfiguredError
     end
   end
 
   def self.configured?
-    configuration.klipy[:api_key].present? || configuration.tenor[:api_key].present?
+    configuration.klipy[:api_key].present?
   end
 
   def self.provider
     if configuration.klipy[:api_key].present?
       'Klipy'
-    elsif configuration.tenor[:api_key].present?
-      'Tenor'
     end
   end
 

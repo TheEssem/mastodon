@@ -145,9 +145,6 @@ export const GIFModal: React.FC<{
   let logoPath;
   let logoWidth = 48;
   switch (provider) {
-    case 'Tenor':
-      logoPath = '/tenor.svg';
-      break;
     case 'Klipy':
       logoPath = isDarkMode() ? '/klipy-dark.svg' : '/klipy-light.svg';
       logoWidth = 128;
