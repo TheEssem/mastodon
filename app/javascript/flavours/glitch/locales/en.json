@@ -15,7 +15,7 @@
   "column.reacted_by": "Reacted by",
   "column.reblogged_by": "Boosted by",
   "community.column_settings.allow_local_only": "Show local-only toots",
-  "compose.attach.gif": "Upload GIF",
+  "compose.attach.gif": "Attach GIF",
   "compose.change_federation": "Change federation settings",
   "compose.content-type.change": "Change advanced formatting options",
   "compose.content-type.html": "HTML",

@@ -1,0 +1,8 @@
+@use '@/flavours/glitch/styles/mastodon/mixins';
+@use '@/flavours/glitch/styles/mastodon/variables';
+
+.header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}

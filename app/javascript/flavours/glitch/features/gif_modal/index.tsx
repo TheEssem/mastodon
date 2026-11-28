@@ -1,29 +1,30 @@
 import { useCallback, useState, useRef, useEffect } from 'react';
 
-import { defineMessages, useIntl } from 'react-intl';
+import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
 import type {
   Map as ImmutableMap,
   OrderedSet as ImmutableOrderedSet,
 } from 'immutable';
 
-import CancelIcon from '@/material-icons/400-24px/cancel-fill.svg?react';
-import CloseIcon from '@/material-icons/400-24px/close.svg?react';
-import SearchIcon from '@/material-icons/400-24px/search.svg?react';
+import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react';
+
 import { showAlertForError } from 'flavours/glitch/actions/alerts';
 import {
   gifSearch,
   resetGifs,
   uploadCompose,
 } from 'flavours/glitch/actions/compose';
+import { IconButton } from 'flavours/glitch/components/button';
 import { CircularProgress } from 'flavours/glitch/components/circular_progress';
-import { Icon } from 'flavours/glitch/components/icon';
-import { IconButton } from 'flavours/glitch/components/icon_button';
+import { TextInput } from 'flavours/glitch/components/form_fields';
 import { GifItem } from 'flavours/glitch/features/gif_modal/components/gif_item';
 import { useTimeout } from 'flavours/glitch/hooks/useTimeout';
 import type { GifResult } from 'flavours/glitch/models/gif';
 import { useAppDispatch, useAppSelector } from 'flavours/glitch/store';
 import { isDarkMode } from 'flavours/glitch/utils/theme';
+
+import classes from './styles.module.scss';
 
 const messages = defineMessages({
   search: { id: 'gif_search.search', defaultMessage: 'Search for GIFs' },
@@ -156,37 +157,31 @@ export const GIFModal: React.FC<{
   return (
     <div className='modal-root__modal gif-modal'>
       <div className='gif-modal__container'>
-        <IconButton
-          title={intl.formatMessage(messages.close)}
-          icon='close'
-          iconComponent={CloseIcon}
-          onClick={handleClose}
-          style={{ float: 'right' }}
-        />
-        <div className='gif-modal__search'>
-          <input
-            ref={searchInputRef}
-            className='search__input'
-            type='text'
-            placeholder={intl.formatMessage(messages.search)}
-            aria-label={intl.formatMessage(messages.search)}
-            value={value}
-            disabled={disabled}
-            autoFocus
-            onChange={handleChange}
-            onKeyDown={handleKeyDown}
-          />
-
-          <button
-            type='button'
-            className='emoji-mart-search-icon'
-            disabled={!value || disabled}
-            aria-label={intl.formatMessage(messages.clear)}
-            onClick={handleClear}
+        <header className={classes.header}>
+          <IconButton
+            icon={XIcon}
+            variant='ghost'
+            size='sm'
+            onClick={handleClose}
+            tooltipPlacement='top'
           >
-            <Icon id='' icon={!value ? SearchIcon : CancelIcon} />
-          </button>
-        </div>
+            <FormattedMessage id='lightbox.close' defaultMessage='Close' />
+          </IconButton>
+        </header>
+
+        <TextInput
+          ref={searchInputRef}
+          icon={MagnifyingGlassIcon}
+          className='gif-modal__search'
+          type='text'
+          placeholder={intl.formatMessage(messages.search)}
+          aria-label={intl.formatMessage(messages.search)}
+          value={value}
+          disabled={disabled}
+          autoFocus
+          onChange={handleChange}
+          onKeyDown={handleKeyDown}
+        />
 
         {isLoading ? (
           <CircularProgress size={50} strokeWidth={6} />
