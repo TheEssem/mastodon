@@ -17,7 +17,6 @@
   display: grid;
   gap: var(--space-half);
   grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: repeat(2, 1fr);
   aspect-ratio: 3/2;
 
   a {
