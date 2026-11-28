@@ -32,6 +32,7 @@ import {
 import { StatusMeta } from './meta';
 import { StatusPrepend } from './prepend';
 import { StatusQuote } from './quote';
+import { StatusReactionBar } from './reactions';
 import classes from './styles.module.scss';
 import { TranslateButton } from './translate';
 import type {
@@ -263,6 +264,11 @@ export const Status: React.FC<StatusProps> = ({
 
               {children}
             </StatusContent>
+
+            <StatusReactionBar
+              reactions={status.reactions}
+              statusId={status.id}
+            />
 
             <StatusHashtagBar
               hashtags={hashtagsInBar}

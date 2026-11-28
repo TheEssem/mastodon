@@ -17,6 +17,7 @@ import type {
   ApiQuoteJSON,
   ApiQuotePolicyJSON,
 } from '@/flavours/glitch/api_types/quotes';
+import type { ApiStatusReactionJSON } from '@/flavours/glitch/api_types/reaction';
 import type {
   ApiFilterResultJSON,
   ApiMentionJSON,
@@ -82,6 +83,8 @@ export interface StatusShape {
   favourites_count: number;
   quote_approval: ApiQuotePolicyJSON | null;
   quotes_count: number;
+  reactions: ApiStatusReactionJSON[];
+  reactions_count: number;
   reblogged: boolean;
   reblogs_count: number;
   replies_count: number;

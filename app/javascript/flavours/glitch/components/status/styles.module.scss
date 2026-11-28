@@ -153,13 +153,16 @@
 }
 
 .hashtagsWrapper,
-.hashtags {
+.hashtags,
+.reactionsWrapper,
+.reactions {
   display: flex;
   gap: var(--space-1);
   flex-wrap: nowrap;
 }
 
-.hashtagsWrapper {
+.hashtagsWrapper,
+.reactionsWrapper {
   // Account for the 2px from the padding/margin in children
   padding: calc(var(--space-1) - 2px) 0;
 
@@ -173,7 +176,8 @@
   }
 }
 
-.hashtags {
+.hashtags,
+.reactions {
   // Add padding for outline
   padding: 2px;
   overflow: hidden;
@@ -181,10 +185,16 @@
 
   > button {
     flex-shrink: 0;
+
+    > span {
+      display: flex;
+      gap: 4px;
+    }
   }
 }
 
-.hashtagsShowAll {
+.hashtagsShowAll,
+.reactionsShowAll {
   flex-wrap: wrap;
   overflow: visible;
   max-width: none !important;

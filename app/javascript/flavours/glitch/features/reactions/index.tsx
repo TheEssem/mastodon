@@ -10,22 +10,17 @@ import { ArrowClockwiseIcon } from '@phosphor-icons/react';
 import { Helmet } from '@unhead/react/helmet';
 import { useDebouncedCallback } from 'use-debounce';
 
-import { ColumnHeader as LegacyColumnHeader } from '@/flavours/glitch/components/column/header';
 import {
   ColumnHeader,
   ColumnHeaderButton,
 } from '@/flavours/glitch/components/column_header';
 import { useAppDispatch, useAppSelector } from '@/flavours/glitch/store';
-import { isRedesignEnabled } from '@/flavours/glitch/utils/environment';
-import MoodIcon from '@/material-icons/400-24px/mood.svg?react';
-import RefreshIcon from '@/material-icons/400-24px/refresh.svg?react';
 import {
   fetchReactions,
   expandReactions,
 } from 'flavours/glitch/actions/interactions';
 import { Account } from 'flavours/glitch/components/account';
 import { Column } from 'flavours/glitch/components/column';
-import { Icon } from 'flavours/glitch/components/icon';
 import { LoadingIndicator } from 'flavours/glitch/components/loading_indicator';
 import ScrollableList from 'flavours/glitch/components/scrollable_list';
 import type { StatusReaction } from 'flavours/glitch/models/reaction';
@@ -92,40 +87,15 @@ const Reactions: React.FC<{ multiColumn?: boolean }> = ({ multiColumn }) => {
 
   return (
     <Column bindToDocument={!multiColumn}>
-      {isRedesignEnabled() ? (
-        <ColumnHeader
-          withBackButton
-          title={intl.formatMessage(messages.title)}
-          extraButtons={
-            <ColumnHeaderButton
-              icon={ArrowClockwiseIcon}
-              onClick={handleRefresh}
-            >
-              {intl.formatMessage(messages.refresh)}
-            </ColumnHeaderButton>
-          }
-        />
-      ) : (
-        <LegacyColumnHeader
-          icon='mood'
-          iconComponent={MoodIcon}
-          title={intl.formatMessage(messages.heading)}
-          scrollTopOnClick
-          showBackButton
-          multiColumn={multiColumn}
-          extraButton={
-            <button
-              type='button'
-              className='column-header__button'
-              title={intl.formatMessage(messages.refresh)}
-              aria-label={intl.formatMessage(messages.refresh)}
-              onClick={handleRefresh}
-            >
-              <Icon id='refresh' icon={RefreshIcon} />
-            </button>
-          }
-        />
-      )}
+      <ColumnHeader
+        withBackButton
+        title={intl.formatMessage(messages.title)}
+        extraButtons={
+          <ColumnHeaderButton icon={ArrowClockwiseIcon} onClick={handleRefresh}>
+            {intl.formatMessage(messages.refresh)}
+          </ColumnHeaderButton>
+        }
+      />
 
       <ScrollableList
         scrollKey='reactions'

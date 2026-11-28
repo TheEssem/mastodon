@@ -106,7 +106,7 @@
   "settings.tag_misleading_links": "Tag misleading links",
   "settings.tag_misleading_links.hint": "Add a visual indication with the link target host to every link not mentioning it explicitly",
   "status.react": "React",
-  "status.reactions": "{count, plural, one {reaction} other {reactions}}",
   "status.reactions.empty": "No one has reacted to this post yet. When someone does, they will show up here.",
+  "status.reactions_count": "{count, plural, one {{counter} reaction} other {{counter} reactions}}",
   "status.reactions_title": "Post Reactions"
 }

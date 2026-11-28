@@ -1,21 +1,26 @@
 import { useCallback, useEffect, useId, useState } from 'react';
+import type { MouseEventHandler } from 'react';
 
 import { FormattedMessage, useIntl } from 'react-intl';
 
 import classNames from 'classnames';
 
 import { DotsThreeIcon, ShareNetworkIcon } from '@phosphor-icons/react';
+import type { EmojiData } from 'emoji-mart';
 
 import { statusInteraction } from '@/flavours/glitch/actions/interactions';
 import { fetchStatus } from '@/flavours/glitch/actions/statuses';
+import { EmojiDropdown } from '@/flavours/glitch/components/emoji/picker';
 import { useCurrentAccountId } from '@/flavours/glitch/hooks/useAccountId';
 import { useDismissible } from '@/flavours/glitch/hooks/useDismissible';
 import { useAccountStatus } from '@/flavours/glitch/hooks/useStatus';
+import { useToggle } from '@/flavours/glitch/hooks/useToggle';
 import { quickBoosting } from '@/flavours/glitch/initial_state';
 import type {
   AccountStatusShape,
   StatusShape,
 } from '@/flavours/glitch/models/status';
+import { selectStatusInteractions } from '@/flavours/glitch/selectors/statuses';
 import {
   useAppDispatch,
   useAppSelector,
@@ -81,7 +86,7 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
     }
   }, [contextType, dispatch, statusId, statusUrl]);
 
-  const { reply, like, bookmark } = useStatusIcons(statusId);
+  const { reply, like, bookmark, react } = useStatusIcons(statusId);
 
   const currentAccountId = useCurrentAccountId();
 
@@ -142,10 +147,16 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
         onClick={handleLikeClick}
         data-like-burst={likeBurst || undefined}
         onAnimationEnd={handleLikeAnimationEnd}
-        className={classes.actionsButtonGap}
       >
         {withCounters && <AnimatedNumber value={like.counter ?? 0} />}
       </ToggleButton>
+
+      <StatusReactButton
+        statusId={statusId}
+        className={classes.actionsButtonGap}
+      >
+        {withCounters && <AnimatedNumber value={react.counter ?? 0} />}
+      </StatusReactButton>
 
       {isPublic && (
         <IconButton
@@ -174,6 +185,96 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
         withDismiss={withDismiss}
       />
     </div>
+  );
+};
+
+const StatusReactButton: React.FC<{
+  statusId: string;
+  className?: string;
+  children: React.ReactNode;
+}> = ({ statusId, className, children }) => {
+  const { contextType } = useStatusContext();
+  const { react } = useStatusIcons(statusId);
+
+  const [open, { onToggle, onFalse }] = useToggle();
+  const [target, setTarget] = useState<HTMLButtonElement | null>(null);
+
+  const interactions = useAppSelector((state) =>
+    selectStatusInteractions(state, statusId),
+  );
+  const { allowed } = interactions.react;
+
+  const dispatch = useAppDispatch();
+  const onReact = useCallback(() => {
+    // doing it like this because there doesn't seem to be a very good way to activate a popover from statusInteraction
+    react.action();
+    if (allowed) onToggle();
+  }, [onToggle, react, allowed]);
+  const onEmojiPick = useCallback(
+    (emoji: EmojiData) => {
+      dispatch(
+        statusInteraction({
+          statusId,
+          intent: 'react',
+          contextType,
+          emoji: {
+            name:
+              'native' in emoji ? emoji.native.replace(/:/g, '') : emoji.name,
+            url: 'imageUrl' in emoji ? emoji.imageUrl : undefined,
+            remove: false,
+          },
+        }),
+      );
+    },
+    [dispatch, contextType, statusId],
+  );
+
+  const preventBubbling = useCallback<MouseEventHandler>((e) => {
+    e.stopPropagation();
+  }, []);
+
+  return (
+    <>
+      <ToggleButton
+        size='sm'
+        variant='ghost'
+        disabled={react.disabled}
+        tooltip={{
+          type: 'label',
+          text: react.title,
+        }}
+        leadingIcon={react.icon}
+        ref={setTarget}
+        onClick={onReact}
+        aria-expanded={open}
+        className={className}
+      >
+        {children}
+      </ToggleButton>
+
+      <Popover
+        isOpen={open}
+        onClose={onFalse}
+        reference={target}
+        placement='top-start'
+        strategy='fixed'
+        offset={4}
+      >
+        {({ props, placement }) => (
+          /* eslint-disable-next-line
+            jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events
+          */
+          <div onClick={preventBubbling}>
+            <EmojiDropdown
+              onPick={onEmojiPick}
+              onClose={onFalse}
+              className={placement}
+              {...props}
+            />
+          </div>
+        )}
+      </Popover>
+    </>
   );
 };
 

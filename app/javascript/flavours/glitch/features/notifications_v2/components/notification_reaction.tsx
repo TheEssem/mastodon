@@ -4,7 +4,7 @@ import { FormattedMessage } from 'react-intl';
 
 import { Link } from 'react-router-dom';
 
-import MoodIcon from '@/material-icons/400-24px/mood.svg?react';
+import { StatusReactIcon } from '@/flavours/glitch/components/status/icons';
 import { Emoji } from 'flavours/glitch/components/emoji';
 import {
   AnimateEmojiProvider,
@@ -89,7 +89,7 @@ export const NotificationReaction: React.FC<{
   return (
     <NotificationGroupWithStatus
       type='reaction'
-      icon={MoodIcon}
+      icon={StatusReactIcon}
       iconId='react'
       accountIds={notification.sampleAccountIds}
       statusId={notification.statusId}
