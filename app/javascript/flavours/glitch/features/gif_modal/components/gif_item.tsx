@@ -2,6 +2,8 @@ import { useCallback } from 'react';
 
 import type { GifResult } from 'flavours/glitch/models/gif';
 
+import classes from '../styles.module.scss';
+
 export const GifItem: React.FC<{
   gif: GifResult;
   onSelect: (arg0: GifResult) => void;
@@ -18,25 +20,21 @@ export const GifItem: React.FC<{
   );
 
   return (
-    <div className='media-gallery__item media-gallery__item--square'>
-      <button
-        className='media-gallery__item-thumbnail'
-        onClick={handleClick}
-        disabled={disabled}
-        type='button'
-      >
-        <div className='media-gallery__gifv'>
-          <video
-            className='media-gallery__item-gifv-thumbnail'
-            aria-label={gif.description ?? undefined}
-            src={gif.url}
-            autoPlay
-            playsInline
-            loop
-            muted
-          />
-        </div>
-      </button>
-    </div>
+    <button
+      className={classes.item}
+      onClick={handleClick}
+      disabled={disabled}
+      type='button'
+    >
+      <video
+        className={classes.thumbnail}
+        aria-label={gif.description ?? undefined}
+        src={gif.url}
+        autoPlay
+        playsInline
+        loop
+        muted
+      />
+    </button>
   );
 };
