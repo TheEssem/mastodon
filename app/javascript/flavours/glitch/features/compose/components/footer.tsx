@@ -9,9 +9,11 @@ import {
   ImageSquareIcon,
   ChartBarHorizontalIcon,
   WarningCircleIcon,
+  GifIcon,
 } from '@phosphor-icons/react';
 
 import { addPoll, uploadCompose } from '@/flavours/glitch/actions/compose';
+import { openModal } from '@/flavours/glitch/actions/modal';
 import { Button, IconButton } from '@/flavours/glitch/components/button';
 import type { OnEmojiPick } from '@/flavours/glitch/components/emoji/picker';
 import { EmojiPickerButton } from '@/flavours/glitch/components/emoji/picker';
@@ -43,6 +45,9 @@ export const ComposeFooter: React.FC<{ onEmojiPick: OnEmojiPick }> = ({
     (state) => !!state.compose.get('is_submitting'),
   );
   const isEditing = useAppSelector((state) => !!state.compose.get('id'));
+  const gifsEnabled = useAppSelector(
+    (state) => state.server.server.item?.configuration.gif_search.enabled,
+  );
 
   const dispatch = useAppDispatch();
   const handlePoll = useCallback(() => {
@@ -63,6 +68,8 @@ export const ComposeFooter: React.FC<{ onEmojiPick: OnEmojiPick }> = ({
   return (
     <footer className={classes.footer}>
       <ComposeUploadButton disabled={hasQuote} />
+
+      {gifsEnabled && <GIFPickerButton disabled={hasQuote} />}
 
       <EmojiPickerButton onPick={onEmojiPick} />
 
@@ -196,5 +203,35 @@ const ComposeUploadButton: React.FC<{ disabled?: boolean }> = ({
         onChange={handleChange}
       />
     </>
+  );
+};
+
+const GIFPickerButton: React.FC<{ disabled?: boolean }> = ({
+  disabled: disabledProp,
+}) => {
+  const { disabled, loading } = useAppSelector(selectUpload);
+
+  const dispatch = useAppDispatch();
+  const handleClick = useCallback(() => {
+    dispatch(
+      openModal({
+        modalType: 'GIF',
+        modalProps: {
+          noEsc: true,
+        },
+      }),
+    );
+  }, [dispatch]);
+
+  return (
+    <IconButton
+      size='sm'
+      icon={GifIcon}
+      disabled={disabled || disabledProp}
+      loading={loading}
+      onClick={handleClick}
+    >
+      <FormattedMessage id='compose.attach.gif' defaultMessage='Attach GIF' />
+    </IconButton>
   );
 };
