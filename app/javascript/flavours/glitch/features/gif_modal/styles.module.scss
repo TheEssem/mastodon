@@ -6,3 +6,36 @@
   justify-content: flex-end;
   margin-bottom: 8px;
 }
+
+.results {
+  display: grid;
+  gap: var(--space-half);
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px;
+  border-radius: var(--radius-4);
+  overflow: hidden;
+}
+
+.item {
+  border: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+
+  &:hover {
+    opacity: 0.5;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.thumbnail {
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+}

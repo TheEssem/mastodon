@@ -91,11 +91,6 @@ export const GIFModal: React.FC<{
     [dispatch, setSendTimeout, cancelSendTimeout],
   );
 
-  const handleClear = useCallback(() => {
-    setValue('');
-    void dispatch(resetGifs());
-  }, [dispatch]);
-
   const handleClose = useCallback(() => {
     void dispatch(resetGifs());
     onClose();
@@ -169,7 +164,6 @@ export const GIFModal: React.FC<{
         <TextInput
           ref={searchInputRef}
           icon={MagnifyingGlassIcon}
-          className='gif-modal__search'
           type='text'
           placeholder={intl.formatMessage(messages.search)}
           aria-label={intl.formatMessage(messages.search)}
@@ -184,7 +178,7 @@ export const GIFModal: React.FC<{
           <CircularProgress size={50} strokeWidth={6} />
         ) : (
           results.size > 0 && (
-            <div className='gif-modal__results account-gallery__container'>
+            <div className={classes.results}>
               {results.map((gif) => (
                 <GifItem
                   key={gif.id}
