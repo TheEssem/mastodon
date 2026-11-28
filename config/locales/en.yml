@@ -1768,6 +1768,7 @@ en:
     dark: Dark
     light: Light
   color_theme:
+    classic: Classic
     cyan: Cyan
     indigo: Indigo
     lime: Lime

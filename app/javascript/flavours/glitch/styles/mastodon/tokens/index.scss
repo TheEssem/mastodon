@@ -41,6 +41,10 @@ html:not([data-color-scheme]) {
   &[data-theme-color='cyan'] {
     @include dark.base-cyan;
   }
+
+  &[data-theme-color='classic'] {
+    @include dark.base-classic;
+  }
 }
 
 [data-color-scheme='light'] {
@@ -64,5 +68,9 @@ html:not([data-color-scheme]) {
 
   &[data-theme-color='cyan'] {
     @include light.base-cyan;
+  }
+
+  &[data-theme-color='classic'] {
+    @include light.base-classic;
   }
 }
