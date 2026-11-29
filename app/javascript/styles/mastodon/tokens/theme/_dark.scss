@@ -75,6 +75,43 @@
   }
 }
 
+@mixin base-classic {
+  --base-color-bg: var(--color-grey-950);
+  --base-color-bg-desktop: color-mix(
+    in srgb,
+    var(--color-bg-primary),
+    var(--color-black) 30%
+  );
+  --base-color-fg: var(--color-indigo-50);
+  --base-color-fg-on-accent: var(--color-white);
+  --base-color-fg-accent: var(--color-indigo-300);
+  --base-color-bg-accent: var(--color-indigo-300);
+  --base-color-danger: var(--color-red-500);
+  --base-highlight-strength: 8%;
+
+  @include utils.high-contrast {
+    --base-color-bg-accent: var(--color-indigo-500);
+  }
+
+  --color-bg-brand-base: var(--color-indigo-600);
+  --color-bg-brand-base-hover: var(--color-indigo-700);
+  --color-text-warning: #ffb900;
+  --color-text-favourite-highlight: var(--color-red-500);
+  --base-border-column-strength: var(--base-border-strength);
+  --color-border-primary: var(--color-grey-800);
+  --color-border-column: var(--color-grey-800);
+
+  pre {
+    --color-bg-brand-soft: var(--rich-text-container-color);
+
+    color: var(--rich-text-text-color);
+  }
+
+  ._comp_form_fields_toggle__toggle::before {
+    background: var(--color-text-on-brand-base);
+  }
+}
+
 @mixin tokens {
   /* TEXT TOKENS */
 
