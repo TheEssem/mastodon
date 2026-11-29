@@ -86,7 +86,7 @@
   --base-color-fg-on-accent: var(--color-white);
   --base-color-fg-accent: var(--color-indigo-300);
   --base-color-bg-accent: var(--color-indigo-300);
-  --base-color-danger: var(--color-red-500);
+  --base-color-danger: var(--color-red-400);
   --base-highlight-strength: 8%;
 
   @include utils.high-contrast {

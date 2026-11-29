@@ -96,15 +96,14 @@
   --color-bg-brand-base: var(--color-indigo-600);
   --color-bg-brand-base-hover: var(--color-indigo-700);
   --color-text-warning: #ffb900;
-  --color-text-favourite-highlight: var(--color-red-500);
-
+  --color-text-favourite-highlight: var(--color-red-400);
   --base-border-column-strength: var(--base-border-strength);
-
   --color-border-primary: var(--color-grey-800);
   --color-border-column: var(--color-grey-800);
 
   pre {
     --color-bg-brand-soft: var(--rich-text-container-color);
+
     color: var(--rich-text-text-color);
   }
 
