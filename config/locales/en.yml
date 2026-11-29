@@ -1176,6 +1176,18 @@ en:
             title: The server is checking its privacy status
           unprocessed:
             title: The server hasn't checked its privacy status yet
+        missing_indexes:
+          error:
+            title: There was an error checking the database indexes
+          ok:
+            title: There are no issues with the database indexes
+          pending:
+            lead_html: 'The following indexes are missing from the database and should be recreated: <code>%{missing}</code>'
+            title: There are issues with the database indexes
+          running:
+            title: Your server is checking the database indexes
+          unprocessed:
+            title: Your server hasn't checked the database indexes yet
         rules:
           error:
             title: There was an error checking your server rules
