@@ -42,9 +42,11 @@ html {
   width: auto !important;
   margin: -0.2ex 0 0.2ex;
 }
-@media (prefers-reduced-motion: no-preference) {
-  :not(._comp_status__reaction div) > .emojione,
-  ._comp_status__reaction div {
+
+.no-reduce-motion {
+  :not(._comp_status__reaction div, .reactions-bar__item__emoji) > .emojione,
+  ._comp_status__reaction div,
+  .reactions-bar__item__emoji {
     transition: transform 1s cubic-bezier(0, 0.7, 0, 1);
 
     &:hover {
@@ -54,12 +56,126 @@ html {
   }
 }
 
+// make announcement reactions look slightly less out of place...?
+.reactions-bar__item {
+  padding: 2px 6px;
+  border-radius: var(--radius-round);
+
+  &:not(.active) {
+    border-color: transparent;
+  }
+
+  &:hover {
+    background-color: rgb(from var(--color-text-primary) r g b / 10%);
+  }
+}
+
+.reactions-bar ._comp_button__iconOnly {
+  margin: 2px;
+}
+
+// emoji picker "redesign", lifted from freeplay's mastodon modern theme
+.emoji-mart {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.emoji-mart-scroll {
+  flex-grow: 1;
+  max-height: unset !important;
+}
+
+.emoji-mart-bar {
+  order: 2;
+}
+
+.emoji-mart-category-list {
+  overflow: visible !important;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(20px + 6%), 1fr));
+}
+
+.emoji-mart-category-list li {
+  display: contents;
+}
+
+.emoji-mart-category-list button {
+  position: relative;
+  padding: 0 !important;
+  padding-top: 100% !important;
+}
+
+.emoji-mart-category-list button img,
+.emoji-mart-category-list button span {
+  height: calc(100% - 10px) !important;
+  width: calc(100% - 10px) !important;
+  inset: 5px;
+  position: absolute !important;
+  transition: transform 0.1s cubic-bezier(0, 0, 0, 1);
+}
+
+.emoji-mart-category-list button:hover img,
+.emoji-mart-category-list button:hover span {
+  transform: scale(1.2);
+}
+
+._comp_emoji_picker__modifiers {
+  top: 20px !important;
+}
+
 // set background color of main post (and adjacent header)
 ._comp_status__variantPage {
-  background: var(--color-bg-highlight-solid);
+  background-color: var(--color-bg-highlight-solid);
+}
+
+._comp_column_header__layout {
+  transition: background-color 250ms ease-in;
 }
 
 ._comp_column__root:has(._feat_status__mainStatus:first-child)
+  :not(._comp_column_header__rootScrolledDown)
   ._comp_column_header__layout {
-  background: var(--color-bg-highlight-solid);
+  background-color: var(--color-bg-highlight-solid);
+}
+
+// round main post
+._feat_status__mainStatus {
+  border-radius: var(--radius-3);
+  border-top: var(--border-default);
+
+  ._comp_status__variantPage {
+    border-radius: var(--radius-3);
+  }
+
+  &:first-child {
+    border-top: none;
+
+    ._comp_status__variantPage {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+  }
+}
+
+._feat_status__thread:has(+ ._feat_status__mainStatus) {
+  border-block-end: none;
+}
+
+// change post background on hover
+@media (pointer: fine) {
+  ._comp_status__variantFeed,
+  ._comp_status__variantThread {
+    transition: background-color 0.2s;
+  }
+
+  ._comp_status__variantFeed:hover,
+  ._comp_status__variantThread:hover {
+    background-color: var(--color-bg-highlight);
+  }
+}
+
+.no-reduce-motion ._comp_status__isHighlighted {
+  animation-fill-mode: none !important;
 }
