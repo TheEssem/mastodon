@@ -94,30 +94,30 @@ html {
   overflow: visible !important;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(calc(20px + 6%), 1fr));
-}
 
-.emoji-mart-category-list li {
-  display: contents;
-}
+  li {
+    display: contents;
+  }
 
-.emoji-mart-category-list button {
-  position: relative;
-  padding: 0 !important;
-  padding-top: 100% !important;
-}
+  button {
+    position: relative;
+    padding: 0 !important;
+    padding-top: 100% !important;
 
-.emoji-mart-category-list button img,
-.emoji-mart-category-list button span {
-  height: calc(100% - 10px) !important;
-  width: calc(100% - 10px) !important;
-  inset: 5px;
-  position: absolute !important;
-  transition: transform 0.1s cubic-bezier(0, 0, 0, 1);
-}
+    img,
+    span {
+      height: calc(100% - 10px) !important;
+      width: calc(100% - 10px) !important;
+      inset: 5px;
+      position: absolute !important;
+      transition: transform 0.1s cubic-bezier(0, 0, 0, 1);
+    }
 
-.emoji-mart-category-list button:hover img,
-.emoji-mart-category-list button:hover span {
-  transform: scale(1.2);
+    &:hover img,
+    &:hover span {
+      transform: scale(1.2);
+    }
+  }
 }
 
 ._comp_emoji_picker__modifiers {
