@@ -1,17 +1,64 @@
 @use 'application';
 
+// global variables and rounded square pfps
 html {
   --avatar-border-radius: 8px;
+  --emoji-size: 2em;
 }
 
+// blurhash image attachment backgrounds
 .media-gallery__preview--hidden {
   display: inherit;
 }
 
+// make like button the same color as the notification icon
 ._comp_status__actions {
   > ._comp_button__toggle._comp_button__ghost[aria-pressed='true']:has(
       ._comp_status_like_burst_icon__likeBurstIcon
     ) {
     --fg: var(--color-text-favourite-highlight);
   }
+}
+
+// make pill dropdowns round
+.dropdown-button {
+  border-radius: var(--radius-round);
+}
+
+// make emojis larger, enlarge on hover
+._comp_status__root {
+  overflow-y: clip;
+}
+
+._comp_status__contentWrapper,
+._comp_status_content__root {
+  overflow: clip visible !important;
+}
+
+._comp_status_content__root .emojione {
+  display: inline-block;
+  height: var(--emoji-size) !important;
+  min-width: var(--emoji-size);
+  width: auto !important;
+  margin: -0.2ex 0 0.2ex;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .emojione {
+    transition: transform 1s cubic-bezier(0, 0.7, 0, 1);
+
+    &:hover {
+      transform: scale(1.7);
+      transition: transform 0.4s cubic-bezier(0, 0.7, 0, 1);
+    }
+  }
+}
+
+// set background color of main post (and adjacent header)
+._comp_status__variantPage {
+  background: var(--color-bg-highlight-solid);
+}
+
+._comp_column__root:has(._feat_status__mainStatus:first-child)
+  ._comp_column_header__layout {
+  background: var(--color-bg-highlight-solid);
 }
