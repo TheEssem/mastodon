@@ -21,9 +21,7 @@ class GifService
   end
 
   def self.provider
-    if configuration.klipy[:api_key].present?
-      'Klipy'
-    end
+    'Klipy' if configuration.klipy[:api_key].present?
   end
 
   def self.configuration

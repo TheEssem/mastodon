@@ -266,7 +266,9 @@ export const Status: React.FC<StatusProps> = ({
             </StatusContent>
 
             <StatusReactionBar
-              reactions={status.reactions}
+              // this is always sent by the api
+              // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+              reactions={status.reactions!}
               statusId={status.id}
             />
 

@@ -94,14 +94,13 @@
   }
 
   --color-bg-secondary: var(--color-grey-50);
-
   --color-text-warning: #bb4d00;
   --color-text-favourite-highlight: var(--color-red-600);
-
   --base-border-column-strength: var(--base-border-strength);
 
   pre {
     --color-bg-brand-soft: var(--rich-text-container-color);
+
     color: var(--rich-text-text-color);
   }
 }

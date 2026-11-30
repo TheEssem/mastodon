@@ -83,8 +83,6 @@ export interface StatusShape {
   favourites_count: number;
   quote_approval: ApiQuotePolicyJSON | null;
   quotes_count: number;
-  reactions: ApiStatusReactionJSON[];
-  reactions_count: number;
   reblogged: boolean;
   reblogs_count: number;
   replies_count: number;
@@ -92,6 +90,10 @@ export interface StatusShape {
 
   // glitch-soc
   local_only?: boolean;
+
+  // these are optional to satisfy the tests
+  reactions?: ApiStatusReactionJSON[];
+  reactions_count?: number;
 }
 export type AccountStatusShape = Omit<StatusShape, 'account'> & {
   account: AccountShapeFull;

@@ -146,7 +146,7 @@ export const selectStatusConditions = createAppSelector(
         status?.quote_approval?.automatic[0] === 'followers' ||
         status?.quote_approval?.manual[0] === 'followers',
       isMaxReactions:
-        (status?.reactions.filter((r) => !!r.count && r.me).length ?? 0) >=
+        (status?.reactions?.filter((r) => !!r.count && r.me).length ?? 0) >=
         maxReactions,
     };
   },
