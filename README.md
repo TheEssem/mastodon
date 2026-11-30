@@ -7,7 +7,7 @@ Here are some of the changes compared to glitch-soc:
 - Emoji reactions (glitch-soc/mastodon#2462)
 - Bubble timeline
 - GIF picker (originally from [koyu.space](https://github.com/koyuspace/mastodon), rewritten for Chuckya)
-- Mastodon Modern theme (licensed under CC-BY-SA 4.0, [original repo](https://git.gay/freeplay/Mastodon-Modern))
+- A new "Tweaked" skin, containing some opinionated UI tweaks
 - Configurable media attachment limits
 - Additional moderation tools for admins
 - Command-line interface for managing username blocks
