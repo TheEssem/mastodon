@@ -133,7 +133,10 @@ html {
   transition: background-color 250ms ease-in;
 }
 
-._comp_column__root:has(._feat_status__mainStatus:first-child)
+._comp_column__root:has(
+    ._feat_status__mainStatus:first-child,
+    ._hooks_usescrollsensor__sensor:first-child + ._feat_status__mainStatus
+  )
   :not(._comp_column_header__rootScrolledDown)
   ._comp_column_header__layout {
   background-color: var(--color-bg-highlight-solid);
@@ -147,14 +150,15 @@ html {
   ._comp_status__variantPage {
     border-radius: var(--radius-3);
   }
+}
 
-  &:first-child {
-    border-top: none;
+._feat_status__mainStatus:first-child,
+._hooks_usescrollsensor__sensor:first-child + ._feat_status__mainStatus {
+  border-top: none;
 
-    ._comp_status__variantPage {
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
-    }
+  ._comp_status__variantPage {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
   }
 }
 
