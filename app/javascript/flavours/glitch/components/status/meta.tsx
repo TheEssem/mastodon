@@ -115,6 +115,20 @@ export const StatusMeta: React.FC<{
             />
           </Link>
         </li>
+        <li>
+          <Link to={`${baseStatusLink}/reactions`}>
+            <FormattedMessage
+              id='status.reactions_count'
+              defaultMessage='{count, plural, one {{counter} reaction} other {{counter} reactions}}'
+              values={{
+                count: status.reactions_count,
+                // this is always sent by the api
+                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+                counter: <AnimatedNumber value={status.reactions_count!} />,
+              }}
+            />
+          </Link>
+        </li>
       </ul>
     </div>
   );

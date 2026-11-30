@@ -17,6 +17,7 @@ import type {
   ApiQuoteJSON,
   ApiQuotePolicyJSON,
 } from '@/flavours/glitch/api_types/quotes';
+import type { ApiStatusReactionJSON } from '@/flavours/glitch/api_types/reaction';
 import type {
   ApiFilterResultJSON,
   ApiMentionJSON,
@@ -89,6 +90,10 @@ export interface StatusShape {
 
   // glitch-soc
   local_only?: boolean;
+
+  // these are optional to satisfy the tests
+  reactions?: ApiStatusReactionJSON[];
+  reactions_count?: number;
 }
 export type AccountStatusShape = Omit<StatusShape, 'account'> & {
   account: AccountShapeFull;

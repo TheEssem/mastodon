@@ -68,6 +68,7 @@ import {
   StatusBoostIcon,
   StatusLikeActiveIcon,
   StatusLikeIcon,
+  StatusReactIcon,
   StatusReplyAllIcon,
   StatusReplyIcon,
 } from './icons';
@@ -318,6 +319,7 @@ const iconMessages = defineMessages({
     id: 'status.remove_favourite',
     defaultMessage: 'Remove from favorites',
   },
+  react: { id: 'status.react', defaultMessage: 'React' },
   like: { id: 'status.like', defaultMessage: 'Like' },
   removeLike: {
     id: 'status.unlike',
@@ -396,12 +398,21 @@ export function useStatusIcons(statusId: string) {
     disabled: interactions.bookmark,
   };
 
+  const react: StatusIcon = {
+    icon: StatusReactIcon,
+    title: intl.formatMessage(iconMessages.react),
+    counter: status?.reactions_count ?? 0,
+    action: interactionFactory('react'),
+    disabled: conditions.isMaxReactions,
+  };
+
   return {
     reply,
     boost,
     quote,
     like,
     bookmark,
+    react,
   } as const;
 }
 

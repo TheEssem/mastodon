@@ -6,6 +6,7 @@ import type { ApiCustomEmojiJSON } from './custom_emoji';
 import type { ApiMediaAttachmentJSON } from './media_attachments';
 import type { ApiPollJSON, ApiPollOptionJSON } from './polls';
 import type { ApiQuoteJSON, ApiQuotePolicyJSON } from './quotes';
+import type { ApiStatusReactionJSON } from './reaction';
 
 // See app/modals/status.rb
 export type StatusVisibility =
@@ -127,6 +128,9 @@ export interface ApiStatusJSON {
   // glitch-soc additions
   local_only?: boolean;
   content_type?: string;
+
+  reactions_count: number;
+  reactions: ApiStatusReactionJSON[];
 }
 
 export interface ApiContextJSON {

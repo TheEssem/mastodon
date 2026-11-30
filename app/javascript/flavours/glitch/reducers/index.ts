@@ -35,6 +35,7 @@ import settings from './settings';
 import { sliceReducers } from './slices';
 import { navigationReducer } from './slices/navigation';
 import status_lists from './status_lists';
+import status_reactions from './status_reactions';
 import statuses from './statuses';
 import { suggestionsReducer } from './suggestions';
 import { followedTagsReducer } from './tags';
@@ -78,6 +79,7 @@ const reducers = {
   markers: markersReducer,
   picture_in_picture: pictureInPictureReducer,
   history,
+  status_reactions,
   notificationPolicy: notificationPolicyReducer,
   notificationRequests: notificationRequestsReducer,
   navigation: navigationReducer,

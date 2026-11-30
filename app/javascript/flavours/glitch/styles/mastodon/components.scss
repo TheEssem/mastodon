@@ -668,6 +668,14 @@ body > [data-popover-placement] {
   &-spacer {
     flex-grow: 1;
   }
+
+  & > .emoji-picker-dropdown {
+    height: 24px;
+
+    > .emoji-button {
+      padding: 0;
+    }
+  }
 }
 
 .detailed-status__meta {
@@ -2708,6 +2716,10 @@ a.status-card {
 .account--panel__button {
   flex: 1 1 auto;
   text-align: center;
+}
+
+.detailed-status__button .emoji-button {
+  padding: 0;
 }
 
 .column-settings {
@@ -7541,6 +7553,10 @@ noscript {
     color: var(--color-text-favourite-highlight);
   }
 
+  &--reaction &__icon {
+    color: var(--color-text-brand);
+  }
+
   &--reblog &__icon {
     color: var(--color-text-success);
   }
@@ -7718,6 +7734,7 @@ noscript {
 
   .status__content,
   .status__action-bar,
+  .reactions-bar,
   .media-gallery,
   .video-player,
   .audio-player,

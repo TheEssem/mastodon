@@ -27,6 +27,8 @@ import { showAlert, showGenericAlert } from './alerts';
 import { replyComposeById, quoteComposeById } from './compose_typed';
 import { importFetchedStatus, importFetchedStatuses } from './importer';
 import {
+  addReaction,
+  removeReaction,
   bookmark,
   favourite,
   pin,
@@ -55,6 +57,7 @@ export type StatusInteractionIntent =
   | 'mute'
   | 'pin'
   | 'quote'
+  | 'react'
   | 'reblog'
   | 'redraft'
   | 'reply'
@@ -91,11 +94,18 @@ export const statusInteraction = createAppThunk(
     {
       statusId,
       contextType,
+      emoji,
       intent,
       force = false,
     }: {
       statusId?: string;
       contextType?: StatusContextType;
+      // maybe find a different way to handle this?
+      emoji?: {
+        name: string;
+        url?: string;
+        remove: boolean;
+      };
       intent: StatusInteractionIntent;
       force?: boolean;
     },
@@ -241,6 +251,16 @@ export const statusInteraction = createAppThunk(
       case 'quote':
         dispatch(quoteComposeById({ statusId }));
         return;
+      case 'react': {
+        if (emoji) {
+          if (emoji.remove) {
+            dispatch(removeReaction(statusId, emoji.name));
+          } else {
+            dispatch(addReaction(statusId, emoji.name, emoji.url));
+          }
+        }
+        return;
+      }
       case 'reblog':
         if (status.reblogged) {
           void dispatch(unreblog({ statusId }));
