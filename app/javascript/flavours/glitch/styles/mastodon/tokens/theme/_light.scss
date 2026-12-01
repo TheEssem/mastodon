@@ -98,7 +98,8 @@
   --color-text-favourite-highlight: var(--color-red-600);
   --base-border-column-strength: var(--base-border-strength);
 
-  pre {
+  pre,
+  code {
     --color-bg-brand-soft: var(--rich-text-container-color);
 
     color: var(--rich-text-text-color);
