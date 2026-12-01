@@ -218,3 +218,10 @@ html {
     filter: opacity(0);
   }
 }
+
+// widen the advanced layout columns
+.layout-multiple-columns {
+  ._comp_column__root {
+    flex-grow: 1 !important;
+  }
+}
