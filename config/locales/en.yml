@@ -1186,7 +1186,7 @@ en:
           ok:
             title: There are no issues with the database indexes
           pending:
-            lead_html: 'The following indexes are missing from the database and should be recreated: <code>%{missing}</code>'
+            lead_html: 'The following indexes are missing from the database and should be recreated: <code>%{missing_indexes_str}</code>'
             title: There are issues with the database indexes
           running:
             title: Your server is checking the database indexes

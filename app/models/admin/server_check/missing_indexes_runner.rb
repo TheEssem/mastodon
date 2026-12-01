@@ -9,7 +9,7 @@ class Admin::ServerCheck::MissingIndexesRunner
 
   def run
     if missing_indexes.any?
-      pending(data: { missing: missing_indexes.join(', ') })
+      pending(data: { missing_indexes:, missing_indexes_str: missing_indexes.join(', ') })
     else
       ok
     end
