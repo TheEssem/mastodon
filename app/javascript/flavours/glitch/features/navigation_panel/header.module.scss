@@ -83,8 +83,10 @@
   color: var(--color-text-tertiary);
 
   svg {
-    width: 1em;
-    height: 1em;
+    width: auto;
+    min-width: 1.5em;
+    height: 1.5em;
+    display: inline-block;
     margin-inline-end: var(--space-half);
     vertical-align: middle;
     color: inherit;

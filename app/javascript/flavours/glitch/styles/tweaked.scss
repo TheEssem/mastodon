@@ -225,3 +225,14 @@ html {
     flex-grow: 1 !important;
   }
 }
+
+// enlarge "powered by chuckya" icon on hover
+.no-reduce-motion {
+  ._feat_navigation_panel_header__lockupPoweredBy svg {
+    transition: transform 250ms cubic-bezier(0, 0.7, 0, 1);
+
+    &:hover {
+      transform: scale(3);
+    }
+  }
+}

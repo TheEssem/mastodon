@@ -12,7 +12,7 @@ import {
 } from '@phosphor-icons/react';
 
 import { Button, IconButton } from '@/flavours/glitch/components/button';
-import { IconLogo } from '@/flavours/glitch/components/logo';
+import { ChuckyaLogo } from '@/flavours/glitch/components/logo';
 import { useIdentity } from '@/flavours/glitch/identity_context';
 import { customAppIcon, domain, title } from '@/flavours/glitch/initial_state';
 import { openNewComposer } from '@/flavours/glitch/reducers/slices/composer';
@@ -98,10 +98,10 @@ export const LogoLockup: React.FC<{
         </span>
         <span className={classes.lockupPoweredBy}>
           <FormattedMessage
-            id='navigation_bar.powered_by_mastodon'
-            defaultMessage='powered by {logo}Mastodon'
+            id='navigation_bar.powered_by_chuckya'
+            defaultMessage='powered by {logo}Chuckya'
             values={{
-              logo: <IconLogo role='presentation' />,
+              logo: <ChuckyaLogo role='presentation' />,
             }}
           />
         </span>
