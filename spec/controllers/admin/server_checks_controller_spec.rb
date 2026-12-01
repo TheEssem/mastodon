@@ -20,6 +20,7 @@ RSpec.describe Admin::ServerChecksController do
       Fabricate('Admin::ServerCheck', key: 'sidekiq_process', status: :pending, severity: :critical)
       Fabricate('Admin::ServerCheck', key: 'software_version', status: :pending, severity: :critical, data: { reason: :urgent })
       Fabricate('Admin::ServerCheck', key: 'database_schema', status: :ok)
+      Fabricate('Admin::ServerCheck', key: 'missing_indexes', status: :unprocessed)
       Fabricate('Admin::ServerCheck', key: 'elastic_search', status: :pending, ignored: true)
       Fabricate('Admin::ServerCheck', key: 'media_privacy', status: :unprocessed)
     end
@@ -34,7 +35,7 @@ RSpec.describe Admin::ServerChecksController do
       expect(response.parsed_body).to have_css('.server-check__icon.critical', count: 2) # software_version, sidekiq
       expect(response.parsed_body).to have_css('.server-check__icon.ignored', count: 1) # elastic_search
       expect(response.parsed_body).to have_css('.server-check__icon.completed', count: 1) # database_schema
-      expect(response.parsed_body).to have_css('.server-check__icon.unprocessed', count: 1) # media_privacy
+      expect(response.parsed_body).to have_css('.server-check__icon.unprocessed', count: 2) # media_privacy, missing_indexes
     end
   end
 end

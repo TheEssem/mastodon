@@ -36,10 +36,10 @@ RSpec.describe Admin::ServerCheck do
     let(:checks) { described_class.checks }
 
     it 'returns all defined checks' do
-      expect(checks.size).to eq(6)
+      expect(checks.size).to eq(7)
 
       expect(checks.map(&:key))
-        .to match_array(%w(software_version media_privacy database_schema elastic_search rules sidekiq_process))
+        .to match_array(%w(software_version media_privacy database_schema missing_indexes elastic_search rules sidekiq_process))
     end
 
     context 'when there are no records' do
@@ -58,7 +58,7 @@ RSpec.describe Admin::ServerCheck do
       end
 
       it 'returns a mix of new and saved' do
-        expect(checks.size).to eq(6)
+        expect(checks.size).to eq(7)
 
         rule = checks.find { |c| c.key == 'rules' }
         expect(rule.new_record?).to be(false)

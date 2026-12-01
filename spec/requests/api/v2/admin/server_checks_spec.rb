@@ -19,6 +19,7 @@ RSpec.describe 'API V2 Admin ServerChecks' do
       Fabricate('Admin::ServerCheck', key: 'sidekiq_process', status: :pending, severity: :critical)
       Fabricate('Admin::ServerCheck', key: 'software_version', status: :pending, severity: :critical, data: { reason: :urgent })
       Fabricate('Admin::ServerCheck', key: 'database_schema', status: :ok)
+      Fabricate('Admin::ServerCheck', key: 'missing_indexes', status: :unprocessed)
       Fabricate('Admin::ServerCheck', key: 'elastic_search', status: :pending, ignored: true)
       Fabricate('Admin::ServerCheck', key: 'media_privacy', status: :unprocessed)
 
@@ -44,6 +45,7 @@ RSpec.describe 'API V2 Admin ServerChecks' do
           include('key' => 'sidekiq_process'),
           include('key' => 'software_version'),
           include('key' => 'database_schema'),
+          include('key' => 'missing_indexes'),
           include('key' => 'elastic_search'),
           include('key' => 'media_privacy')
         )
