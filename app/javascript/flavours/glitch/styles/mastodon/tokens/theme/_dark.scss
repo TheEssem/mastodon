@@ -111,6 +111,14 @@
   ._comp_form_fields_toggle__toggle::before {
     background: var(--color-text-on-brand-base);
   }
+
+  ._comp_status_content__text blockquote {
+    color: var(--rich-text-text-color);
+
+    &::before {
+      background-color: var(--rich-text-decorations-color);
+    }
+  }
 }
 
 @mixin tokens {

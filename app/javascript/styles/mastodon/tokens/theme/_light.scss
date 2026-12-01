@@ -104,6 +104,14 @@
 
     color: var(--rich-text-text-color);
   }
+
+  ._comp_status_content__text blockquote {
+    color: var(--rich-text-text-color);
+
+    &::before {
+      background-color: var(--rich-text-decorations-color);
+    }
+  }
 }
 
 @mixin tokens {
