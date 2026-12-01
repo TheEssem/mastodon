@@ -62,6 +62,7 @@
   "moved_to_warning": "This account is marked as moved to {moved_to_link}, and may thus not accept new follows.",
   "navigation_bar.app_settings": "App settings",
   "navigation_bar.glitch_settings": "glitch-soc settings",
+  "navigation_bar.powered_by_chuckya": "powered by {logo}Chuckya",
   "navigation_bar.preferences": "Preferences",
   "notification.reaction": "{name} reacted to your post <e>with</e>",
   "notification.reaction.name_and_others_with_link": "{name} and <a>{count, plural, one {# other} other {# others}}</a> reacted to your post",
