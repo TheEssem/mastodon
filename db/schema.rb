@@ -866,8 +866,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_004551) do
     t.string "target_key", null: false
     t.integer "target_type", null: false
     t.datetime "updated_at", null: false
-    t.index ["moderation_subscription_id"], name: "index_moderation_advisories_on_moderation_subscription_id"
-    t.index ["target_type", "target_key", "moderation_subscription_id"], name: "idx_on_target_type_target_key_moderation_subscripti_a3f09c29b9", unique: true
+    t.index ["moderation_subscription_id"], name: "idx_on_moderation_subscription_id_63d8b3a24e"
+    t.index ["target_type", "target_key", "moderation_subscription_id"], name: "idx_on_target_type_target_key_moderation_subscripti_c87d9b7c8a", unique: true
   end
 
   create_table "moderation_subscriptions", force: :cascade do |t|
