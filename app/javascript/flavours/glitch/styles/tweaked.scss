@@ -169,13 +169,21 @@ html {
 
 // change post background on hover
 @media (pointer: fine) {
-  ._comp_status__variantFeed,
-  ._comp_status__variantThread {
+  ._comp_status__variantFeed:not(
+    .notification-ungrouped ._comp_status__variantFeed
+  ),
+  ._comp_status__variantThread,
+  .notification-ungrouped,
+  .notification-group {
     transition: background-color 0.2s;
   }
 
-  ._comp_status__variantFeed:hover,
-  ._comp_status__variantThread:hover {
+  ._comp_status__variantFeed:not(
+      .notification-ungrouped ._comp_status__variantFeed
+    ):hover,
+  ._comp_status__variantThread:hover,
+  .notification-ungrouped:hover,
+  .notification-group:hover {
     background-color: var(--color-bg-highlight);
   }
 }
