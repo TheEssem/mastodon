@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
@@ -15,6 +15,7 @@ import {
   ArrowUpRightIcon,
   HashIcon,
   CaretLineLeftIcon,
+  UserPlusIcon,
 } from '@phosphor-icons/react';
 
 import { IconButton } from '@/mastodon/components/button';
@@ -26,15 +27,19 @@ import {
   MenuTrigger,
 } from '@/mastodon/components/menu';
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
+import { useIdentity } from '@/mastodon/identity_context';
 import { trendsEnabled } from '@/mastodon/initial_state';
 import { openNewComposer } from '@/mastodon/reducers/slices/composer';
 import { useAppDispatch } from '@/mastodon/store';
+
+import { getNavigationSkipLinkId } from '../ui/components/skip_links';
 
 import { handleSearchLinkClick } from '.';
 import classes from './collapsed.module.scss';
 import {
   useCustomFeeds,
   useFollowedHashtags,
+  useFollowRequestsCount,
   usePublicFeedsLink,
 } from './hooks';
 import {
@@ -60,17 +65,29 @@ const MAX_MENU_ITEM_COUNT = 10;
 export const CollapsedNavigationPanel: React.FC<{
   multiColumn?: boolean;
   onToggleCollapsed?: () => void;
-}> = ({ multiColumn, onToggleCollapsed }) => {
+  shouldFocusToggleButtonRef?: React.RefObject<boolean>;
+}> = ({ multiColumn, onToggleCollapsed, shouldFocusToggleButtonRef }) => {
   const intl = useIntl();
+  const { signedIn } = useIdentity();
   const dispatch = useAppDispatch();
   const { customFeeds } = useCustomFeeds();
   const { followedHashtags } = useFollowedHashtags();
 
   const publicFeedsLink = usePublicFeedsLink();
+  const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
+  const hasFollowRequests = followRequestsCount > 0;
 
   const openComposer = useCallback(() => {
     dispatch(openNewComposer({ type: 'post' }));
   }, [dispatch]);
+
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (shouldFocusToggleButtonRef?.current) {
+      toggleButtonRef.current?.focus();
+      shouldFocusToggleButtonRef.current = false;
+    }
+  }, [shouldFocusToggleButtonRef]);
 
   const tooltipPlacement = 'right';
 
@@ -85,6 +102,8 @@ export const CollapsedNavigationPanel: React.FC<{
         tooltipPlacement={tooltipPlacement}
         onClick={onToggleCollapsed}
         className={classNames(classes.expandButton, 'rtl-flip')}
+        id={getNavigationSkipLinkId()}
+        ref={toggleButtonRef}
       >
         <FormattedMessage
           id='navigation_bar.expand'
@@ -161,7 +180,7 @@ export const CollapsedNavigationPanel: React.FC<{
             {publicFeedsLink.label}
           </MiniNavigationLink>
         )}
-        <li className={classes.itemWithBottomBorder}>
+        <li className={hasFollowRequests ? '' : classes.itemWithBottomBorder}>
           <MiniNavigationLink
             to='/bookmarks'
             icon={BookmarkSimpleIcon}
@@ -173,6 +192,22 @@ export const CollapsedNavigationPanel: React.FC<{
             />
           </MiniNavigationLink>
         </li>
+        {hasFollowRequests && (
+          <li className={classes.itemWithBottomBorder}>
+            <MiniNavigationLink
+              to='/follow_requests'
+              icon={UserPlusIcon}
+              badgeCount={followRequestsCount}
+              badgeType='dot'
+              tooltipPlacement={tooltipPlacement}
+            >
+              <FormattedMessage
+                id='navigation_bar.follow_requests'
+                defaultMessage='Follow Requests'
+              />
+            </MiniNavigationLink>
+          </li>
+        )}
 
         <li>
           <MenuSection

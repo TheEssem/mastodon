@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [5.0.0] - UNRELEASED
+## [5.0.0] - 2026-12-02
 
 ### New web interface
 
@@ -14,10 +14,16 @@ This is only the start of the journey and this version is laying out the basis f
 
 You can read all about it in our [dedicated blog post](https://blog.joinmastodon.org/2026/10/5.0-a-closer-look/).
 
+### Security
+
+- Fix LD-Signature verification bypass ([GHSA-5j82-r5fw-73xp](https://github.com/mastodon/mastodon/security/advisories/GHSA-5j82-r5fw-73xp))
+
 ### Added
 
 - **Add creator controls for relays** (#41636 by @Gargron)
   - When your admin has configured opt-in relays on your server, you can decide whether to share your public posts with them using the controls in the "Privacy and reach" area of the settings. You can change your choice at any time. If you stop sharing, the relay is notified via a block activity so it can clean up data if needed.
+  - For setup steps and a list of suggested relays, see additional guidance [in new Relays documentation page](https://docs.joinmastodon.org/admin/relays/)
+- Add `ES_API_KEY` environment variable for authenticating to Elasticsearch with an API key (#41836 by @e-nomem)
 - Add forwarding of activities with FEP-8b32 Object Integrity Proofs (#41856 by @ClearlyClaire)
 - Add ability to opt out of interaction stats in feeds (#41561 by @ClearlyClaire)
 - Add admin setting for customizing robots.txt, and add more AI user agents to the default one (#41496 by @Gargron)
@@ -28,7 +34,8 @@ You can read all about it in our [dedicated blog post](https://blog.joinmastodon
 - Add a user setting to hide your own posts and boosts (#40813 and #40867 by @arte7)
   - Your own boosts are now hidden by default.
 - Add ability to follow hashtag from the menu (#40640 by @ChaosExAnima)
-- **Add new Server Health admin page** (#41101 and #41282, #41792, and #41750 by @jhbabon and @mjankowski)
+- **Add new Server Health admin page** (#41101, #41282, #41792, #41750 and #41943 by @jhbabon and @mjankowski)
+  - Includes a new API endpoint: `/api/v2/admin/server_checks`
 - **Add bloom filters to limit which servers account deletion notices are sent to** (#40283 by @ClearlyClaire)
   - This heavily reduces the number of deletion notices sent to other servers by storing the list of servers which fetched an account in a bloom filter. This is strongly recommended on large servers which regularly delete many accounts as it heavily decreases the number of federation Delete activities. This feature introduces a new setting to require signed requests for accounts in order to know where the request comes from.
 - Add server setting to postpone confirmation emails after accounts are approved (#40690, #40702, #41099 by @ClearlyClaire)
@@ -51,6 +58,8 @@ You can read all about it in our [dedicated blog post](https://blog.joinmastodon
 
 ### Fixed
 
+- Fix search not resolving URLs with an uppercase scheme (#42017 by @lazerg)
+- Fix filter combination logic on admin emojis listing (#41925 by @mjankowski)
 - Fix handling of missing admin name and email on about page (#41830 by @mjankowski)
 - Fix styling of landing page setting in branding admin settings (#41887 by @mjankowski)
 - Fix REST API serving suspended user’s collections (#41869 by @oneiros)
