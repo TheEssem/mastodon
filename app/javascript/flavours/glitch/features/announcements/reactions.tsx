@@ -13,11 +13,13 @@ import {
 import type { ApiAnnouncementReactionJSON } from '@/flavours/glitch/api_types/announcements';
 import { AnimatedNumber } from '@/flavours/glitch/components/animated_number';
 import { Emoji } from '@/flavours/glitch/components/emoji';
+import { CustomEmojiProvider } from '@/flavours/glitch/components/emoji/context';
 import { Icon } from '@/flavours/glitch/components/icon';
 import EmojiPickerDropdown from '@/flavours/glitch/features/compose/containers/emoji_picker_dropdown_container';
 import { isUnicodeEmoji } from '@/flavours/glitch/features/emoji/utils';
 import { useAppDispatch } from '@/flavours/glitch/store';
 import AddIcon from '@/material-icons/400-24px/add.svg?react';
+import type { CustomEmojiMapArg } from 'flavours/glitch/features/emoji/types';
 
 export const ReactionsBar: FC<{
   reactions: ApiAnnouncementReactionJSON[];
@@ -92,6 +94,17 @@ const Reaction: FC<{
     ? reaction.name
     : `:${reaction.name}:`;
 
+  let custom: CustomEmojiMapArg | null = null;
+  if (reaction.url) {
+    custom = {
+      [reaction.name]: {
+        shortcode: reaction.name,
+        static_url: reaction.static_url ?? reaction.url,
+        url: reaction.url,
+      },
+    };
+  }
+
   return (
     <animated.button
       className={classNames('reactions-bar__item', {
@@ -100,9 +113,11 @@ const Reaction: FC<{
       onClick={handleClick}
       style={style}
     >
-      <span className='reactions-bar__item__emoji'>
-        <Emoji code={code} />
-      </span>
+      <CustomEmojiProvider emojis={custom}>
+        <span className='reactions-bar__item__emoji'>
+          <Emoji code={code} />
+        </span>
+      </CustomEmojiProvider>
       <span className='reactions-bar__item__count'>
         <AnimatedNumber value={reaction.count} />
       </span>
