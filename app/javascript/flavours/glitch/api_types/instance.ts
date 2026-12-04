@@ -125,19 +125,22 @@ export interface ApiInstanceJSON {
       enabled: boolean;
     };
 
-    timeline_access: {
+    timelines_access: {
       live_feeds: {
         local: string;
+        bubble: string;
         remote: string;
       };
 
       hashtag_feeds: {
         local: string;
+        bubble: string;
         remote: string;
       };
 
       trending_link_feeds: {
         local: string;
+        bubble: string;
         remote: string;
       };
     };
