@@ -917,7 +917,7 @@ button.icon-button {
     overflow: hidden;
   }
   .tabs-bar__wrapper .column-header__wrapper > div {
-    background: var(--color-bg-secondary-solid);
+    background-color: var(--color-bg-secondary) !important;
   }
   .tabs-bar__wrapper .column-header {
     background: none !important;
@@ -1306,7 +1306,7 @@ button.icon-button {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--color-bg-secondary) !important;
+  background: var(--color-bg-highlight) !important;
   pointer-events: none;
   z-index: -1;
 }
@@ -2827,5 +2827,8 @@ button.icon-button {
   z-index: 0;
 }
 .redirect__message {
+  z-index: 0;
+}
+._comp_empty_state_empty_state__content {
   z-index: 0;
 }

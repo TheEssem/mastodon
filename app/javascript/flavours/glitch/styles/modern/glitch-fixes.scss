@@ -90,7 +90,7 @@ html[data-user-flavour="glitch"] #mastodon .local-settings__navigation .local-se
 html[data-user-flavour="glitch"] #mastodon .local-settings__navigation .local-settings__navigation__item span {
   font-size: 0.8em;
 }
-html[data-user-flavour="glitch"] #mastodon .local-settings__navigation [href="/settings/preferences"] {
+html[data-user-flavour="glitch"] #mastodon .local-settings__navigation [href$="/settings/preferences"] {
   margin-block: auto 10px;
   border-radius: var(--radius);
   border: 1px solid var(--border-color);
