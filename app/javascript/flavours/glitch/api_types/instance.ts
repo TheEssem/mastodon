@@ -152,4 +152,5 @@ export interface ApiInstanceJSON {
       provider: string;
     };
   };
+  wrapstodon: number | null;
 }
