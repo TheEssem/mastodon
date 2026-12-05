@@ -26,6 +26,18 @@ export const LinkFooter: React.FC<{
       data-redesign={isRedesignEnabled()}
     >
       <section>
+        <ul className={classes.list}>
+          <li>
+            <a href={`https://${domain}`}>
+              <FormattedMessage
+                id='footer.old'
+                defaultMessage='You are currently using the legacy (4.x) frontend. Click here to go to the current frontend.'
+              />
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section>
         <h2 className={classes.heading}>{`${domain}:`}</h2>
         <ul className={classes.list}>
           {context !== 'about' && (
