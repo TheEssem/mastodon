@@ -11,7 +11,7 @@
     - if storage_host?
       %link{ rel: 'dns-prefetch', href: storage_host }/
 
-    - unless Rails.configuration.x.standalone_build
+    - unless Rails.configuration.x.standalone_build && !ActiveRecord::Base.connection.database_exists?
       - SiteUpload::FAVICON_SIZES.each do |size|
         %link{ rel: 'icon', sizes: "#{size}x#{size}", href: favicon_path(size.to_i) || frontend_asset_path("icons/favicon-#{size}x#{size}.png"), type: 'image/png' }/
 
