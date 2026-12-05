@@ -3,7 +3,7 @@ import { useCallback, useEffect } from 'react';
 import { useIntl, defineMessages, FormattedMessage } from 'react-intl';
 
 import classNames from 'classnames';
-import { NavLink, useRouteMatch } from 'react-router-dom';
+import { Link, NavLink, useRouteMatch } from 'react-router-dom';
 
 import AddIcon from '@/material-icons/400-24px/add.svg?react';
 import HomeActiveIcon from '@/material-icons/400-24px/home-fill.svg?react';
@@ -19,7 +19,11 @@ import { Icon } from 'flavours/glitch/components/icon';
 import { IconWithBadge } from 'flavours/glitch/components/icon_with_badge';
 import type { MastodonLocationDescriptor } from 'flavours/glitch/components/router';
 import { useIdentity } from 'flavours/glitch/identity_context';
-import { registrationsOpen, sso_redirect } from 'flavours/glitch/initial_state';
+import {
+  registrationsOpen,
+  sso_redirect,
+  standalone,
+} from 'flavours/glitch/initial_state';
 import { selectUnreadNotificationGroupsCount } from 'flavours/glitch/selectors/notifications';
 import { useAppDispatch, useAppSelector } from 'flavours/glitch/store';
 
@@ -105,16 +109,28 @@ const LoginOrSignUp: React.FC = () => {
   if (sso_redirect) {
     return (
       <div className='ui__navigation-bar__sign-up'>
-        <a
-          href={sso_redirect}
-          data-method='post'
-          className='button button--block button-secondary'
-        >
-          <FormattedMessage
-            id='sign_in_banner.sso_redirect'
-            defaultMessage='Login or Register'
-          />
-        </a>
+        {standalone ? (
+          <Link
+            to={sso_redirect}
+            className='button button--block button-secondary'
+          >
+            <FormattedMessage
+              id='sign_in_banner.sso_redirect'
+              defaultMessage='Login or Register'
+            />
+          </Link>
+        ) : (
+          <a
+            href={sso_redirect}
+            data-method='post'
+            className='button button--block button-secondary'
+          >
+            <FormattedMessage
+              id='sign_in_banner.sso_redirect'
+              defaultMessage='Login or Register'
+            />
+          </a>
+        )}
       </div>
     );
   } else {

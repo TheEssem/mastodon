@@ -12,6 +12,7 @@ import { BodyScrollLock } from '@/flavours/glitch/hooks/useBodyScrollLock';
 import ErrorBoundary from 'flavours/glitch/components/error_boundary';
 import { FocusTargetProvider } from '@/flavours/glitch/components/navigation_focus_target';
 import { Router } from 'flavours/glitch/components/router';
+import { ThemeProvider } from 'flavours/glitch/features/standalone_ui/themes';
 import UI from 'flavours/glitch/features/ui';
 import { IdentityContext, createIdentityContext } from 'flavours/glitch/identity_context';
 import { initialState, title as siteTitle } from 'flavours/glitch/initial_state';
@@ -51,18 +52,20 @@ export default class Mastodon extends PureComponent {
       <IdentityContext.Provider value={this.identity}>
         <IntlProvider>
           <ReduxProvider store={store}>
-            <ErrorBoundary>
-              <Router>
-                <ScrollContext>
-                  <FocusTargetProvider>
-                    <Route path='/' component={UI} />
-                  </FocusTargetProvider>
-                </ScrollContext>
-                <BodyScrollLock />
-              </Router>
+            <ThemeProvider>
+              <ErrorBoundary>
+                <Router>
+                  <ScrollContext>
+                    <FocusTargetProvider>
+                      <Route path='/' component={UI} />
+                    </FocusTargetProvider>
+                  </ScrollContext>
+                  <BodyScrollLock />
+                </Router>
 
-              <Helmet defaultTitle={title} titleTemplate={`%s - ${title}`} />
-            </ErrorBoundary>
+                <Helmet defaultTitle={title} titleTemplate={`%s - ${title}`} />
+              </ErrorBoundary>
+            </ThemeProvider>
           </ReduxProvider>
         </IntlProvider>
       </IdentityContext.Provider>

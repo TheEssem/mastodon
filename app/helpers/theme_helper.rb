@@ -6,7 +6,7 @@ module ThemeHelper
 
     # Only add hash if we don't allow arbitrary includes already, otherwise it's going
     # to break the React Tools browser extension or other inline scripts
-    unless Rails.env.development? && request.content_security_policy.dup.script_src.include?("'unsafe-inline'")
+    unless Rails.configuration.x.standalone_build || (Rails.env.development? && request.content_security_policy.dup.script_src.include?("'unsafe-inline'"))
       request.content_security_policy = request.content_security_policy.clone.tap do |policy|
         values = policy.script_src
         values << "'sha256-#{entry[:digest]}'"
@@ -49,12 +49,20 @@ module ThemeHelper
   end
 
   def current_flavour
-    [current_user&.setting_flavour, Setting.flavour, 'glitch', 'vanilla'].find { |flavour| Themes.instance.flavours.include?(flavour) }
+    if Rails.configuration.x.standalone_build
+      Setting.default_settings['flavour']
+    else
+      [current_user&.setting_flavour, Setting.flavour, 'glitch', 'vanilla'].find { |flavour| Themes.instance.flavours.include?(flavour) }
+    end
   end
 
   def current_skin
-    skins = Themes.instance.skins_for(current_flavour)
-    [current_user&.setting_skin, Setting.skin, 'default'].find { |skin| skins.include?(skin) }
+    if Rails.configuration.x.standalone_build
+      Setting.default_settings['skin']
+    else
+      skins = Themes.instance.skins_for(current_flavour)
+      [current_user&.setting_skin, Setting.skin, 'default'].find { |skin| skins.include?(skin) }
+    end
   end
 
   def current_theme
@@ -64,11 +72,19 @@ module ThemeHelper
   end
 
   def color_scheme
-    current_user&.setting_color_scheme || 'auto'
+    if Rails.configuration.x.standalone_build
+      'auto'
+    else
+      current_user&.setting_color_scheme || 'auto'
+    end
   end
 
   def contrast
-    current_user&.setting_contrast || 'auto'
+    if Rails.configuration.x.standalone_build
+      'auto'
+    else
+      current_user&.setting_contrast || 'auto'
+    end
   end
 
   def page_color_scheme

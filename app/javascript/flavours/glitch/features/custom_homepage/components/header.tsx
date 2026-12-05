@@ -2,7 +2,11 @@ import { FormattedMessage } from 'react-intl';
 
 import { Link } from 'react-router-dom';
 
-import { domain, sso_redirect } from 'flavours/glitch/initial_state';
+import {
+  domain,
+  sso_redirect,
+  standalone,
+} from 'flavours/glitch/initial_state';
 
 import classes from '../styles.module.scss';
 
@@ -13,13 +17,25 @@ export const Header = () => (
     </div>
 
     <div className={classes.rightSide}>
-      <a
-        href={sso_redirect ?? '/auth/sign_in'}
-        data-method={sso_redirect ? 'post' : undefined}
-        className='button button-secondary'
-      >
-        <FormattedMessage id='sign_in_banner.sign_in' defaultMessage='Login' />
-      </a>
+      {standalone ? (
+        <Link to={sso_redirect ?? '/login'} className='button button-secondary'>
+          <FormattedMessage
+            id='sign_in_banner.sign_in'
+            defaultMessage='Login'
+          />
+        </Link>
+      ) : (
+        <a
+          href={sso_redirect ?? '/auth/sign_in'}
+          data-method={sso_redirect ? 'post' : undefined}
+          className='button button-secondary'
+        >
+          <FormattedMessage
+            id='sign_in_banner.sign_in'
+            defaultMessage='Login'
+          />
+        </a>
+      )}
     </div>
   </div>
 );

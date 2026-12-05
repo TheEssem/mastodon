@@ -36,4 +36,5 @@
   /statuses/(*any)
   /overview
   /overview/about
+  /login
 ).each { |path| get path, to: 'home#index' }

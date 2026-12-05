@@ -8,6 +8,7 @@ end
 namespace :assets do
   desc 'Generate static pages'
   task generate_static_pages: :environment do
+    render_static_page 'home/index', layout: 'application', dest: Rails.public_path.join('assets', 'index.html') if Rails.configuration.x.standalone_build
     render_static_page 'errors/500', layout: 'error', dest: Rails.public_path.join('assets', '500.html')
   end
 end

@@ -2,8 +2,14 @@ import { useCallback } from 'react';
 
 import { FormattedMessage } from 'react-intl';
 
+import { Link } from 'react-router-dom';
+
 import { openModal } from 'flavours/glitch/actions/modal';
-import { registrationsOpen, sso_redirect } from 'flavours/glitch/initial_state';
+import {
+  registrationsOpen,
+  sso_redirect,
+  standalone,
+} from 'flavours/glitch/initial_state';
 import { useAppDispatch, useAppSelector } from 'flavours/glitch/store';
 
 export const SignInBanner: React.FC = () => {
@@ -40,16 +46,28 @@ export const SignInBanner: React.FC = () => {
             defaultMessage='Follow anyone across the fediverse and see it all in chronological order. No algorithms, ads, or clickbait in sight.'
           />
         </p>
-        <a
-          href={sso_redirect}
-          data-method='post'
-          className='button button--block button-secondary'
-        >
-          <FormattedMessage
-            id='sign_in_banner.sso_redirect'
-            defaultMessage='Login or Register'
-          />
-        </a>
+        {standalone ? (
+          <Link
+            to={sso_redirect}
+            className='button button--block button-secondary'
+          >
+            <FormattedMessage
+              id='sign_in_banner.sso_redirect'
+              defaultMessage='Login or Register'
+            />
+          </Link>
+        ) : (
+          <a
+            href={sso_redirect}
+            data-method='post'
+            className='button button--block button-secondary'
+          >
+            <FormattedMessage
+              id='sign_in_banner.sso_redirect'
+              defaultMessage='Login or Register'
+            />
+          </a>
+        )}
       </div>
     );
   }

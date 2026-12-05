@@ -135,7 +135,7 @@ class InitialStateSerializer < ActiveModel::Serializer
       domain: Addressable::IDNA.to_unicode(instance_presenter.domain),
       limited_federation_mode: Rails.configuration.x.mastodon.limited_federation_mode,
       locale: I18n.locale,
-      mascot: instance_presenter.mascot&.file&.url,
+      mascot: Rails.configuration.x.standalone_build && !ActiveRecord::Base.connection.database_exists? ? frontend_asset_path('images/elephant_ui_plane.svg') : instance_presenter.mascot&.file&.url,
       profile_directory: Setting.profile_directory,
       registrations_open: Setting.registrations_mode != 'none' && !Rails.configuration.x.single_user_mode,
       repository: Mastodon::Version.repository,
@@ -146,18 +146,20 @@ class InitialStateSerializer < ActiveModel::Serializer
       status_page_url: Setting.status_page_url,
       streaming_api_base_url: Rails.configuration.x.streaming_api_base_url,
       title: instance_presenter.title,
-      custom_app_icon: app_icon_path(120),
+      custom_app_icon: Rails.configuration.x.standalone_build && !ActiveRecord::Base.connection.database_exists? ? nil : app_icon_path(120),
       landing_page: Setting.landing_page,
       trends_enabled: Setting.trends,
       version: instance_presenter.version,
       visible_reactions: Setting.visible_reactions,
-      terms_of_service_enabled: TermsOfService.current.present?,
+      terms_of_service_enabled: Rails.configuration.x.standalone_build && !ActiveRecord::Base.connection.database_exists? ? false : TermsOfService.current.present?,
       local_live_feed_access: Setting.local_live_feed_access,
       bubble_live_feed_access: Setting.bubble_live_feed_access,
       remote_live_feed_access: Setting.remote_live_feed_access,
       local_topic_feed_access: Setting.local_topic_feed_access,
       bubble_topic_feed_access: Setting.bubble_topic_feed_access,
       remote_topic_feed_access: Setting.remote_topic_feed_access,
+      base_url: "https://#{instance_presenter.domain}",
+      standalone: Rails.configuration.x.standalone_build,
     }
   end
 
@@ -178,6 +180,8 @@ class InitialStateSerializer < ActiveModel::Serializer
   end
 
   def sso_redirect
+    return '/login' if Rails.configuration.x.standalone_build
+
     "/auth/auth/#{Devise.omniauth_providers[0]}" if ENV['ONE_CLICK_SSO_LOGIN'] == 'true' && ENV['OMNIAUTH_ONLY'] == 'true' && Devise.omniauth_providers.length == 1
   end
 end

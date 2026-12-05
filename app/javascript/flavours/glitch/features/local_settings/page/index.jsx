@@ -49,6 +49,60 @@ class LocalSettingsPage extends PureComponent {
         <h1><FormattedMessage id='settings.general' defaultMessage='General' /></h1>
         <LocalSettingsPageItem
           settings={settings}
+          item={['skin']}
+          id='mastodon-settings--skin'
+          options={JSON.parse(document.getElementById('skins-list')?.textContent ?? [{ value: 'default', message: 'Default' }])}
+          onChange={onChange}
+        >
+          <FormattedMessage id='settings.skin' defaultMessage='Skin' />
+        </LocalSettingsPageItem>
+        <LocalSettingsPageItem
+          settings={settings}
+          item={['color_scheme']}
+          id='mastodon-settings--color_scheme'
+          options={[
+            { value: 'auto', message: 'Auto' },
+            { value: 'light', message: 'Light' },
+            { value: 'dark', message: 'Dark' },
+          ]}
+          onChange={onChange}
+        >
+          <FormattedMessage id='settings.color_scheme' defaultMessage='Color scheme' />
+        </LocalSettingsPageItem>
+        <LocalSettingsPageItem
+          settings={settings}
+          item={['contrast']}
+          id='mastodon-settings--contrast'
+          onChange={onChange}
+        >
+          <FormattedMessage id='settings.contrast' defaultMessage='High contrast' />
+        </LocalSettingsPageItem>
+        <LocalSettingsPageItem
+          settings={settings}
+          item={['system_font']}
+          id='mastodon-settings--system_font'
+          onChange={onChange}
+        >
+          <FormattedMessage id='settings.system_font' defaultMessage='Use system font' />
+        </LocalSettingsPageItem>
+        <LocalSettingsPageItem
+          settings={settings}
+          item={['custom_scrollbars']}
+          id='mastodon-settings--custom_scrollbars'
+          onChange={onChange}
+        >
+          <FormattedMessage id='settings.custom_scrollbars' defaultMessage='Use custom scrollbars' />
+        </LocalSettingsPageItem>
+        <LocalSettingsPageItem
+          settings={settings}
+          item={['reduce_motion']}
+          id='mastodon-settings--reduce_motion'
+          onChange={onChange}
+        >
+          <FormattedMessage id='settings.reduce_motion' defaultMessage='Reduce motion' />
+        </LocalSettingsPageItem>
+        <LocalSettingsPageItem
+          settings={settings}
           item={['show_reply_count']}
           id='mastodon-settings--reply-count'
           onChange={onChange}
@@ -161,6 +215,14 @@ class LocalSettingsPage extends PureComponent {
         </section>
         <section>
           <h2><FormattedMessage id='settings.layout_opts' defaultMessage='Layout options' /></h2>
+          <LocalSettingsPageItem
+            settings={settings}
+            item={['advanced_layout']}
+            id='mastodon-settings--advanced_layout'
+            onChange={onChange}
+          >
+            <FormattedMessage id='settings.advanced_layout' defaultMessage='Enable advanced web interface' />
+          </LocalSettingsPageItem>
           <LocalSettingsPageItem
             settings={settings}
             item={['stretch']}

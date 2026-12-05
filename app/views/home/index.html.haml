@@ -2,6 +2,7 @@
   - unless request.path == '/'
     %meta{ name: 'robots', content: 'noindex' }/
 
-  = render partial: 'shared/og'
+  - unless Rails.configuration.x.standalone_build
+    = render partial: 'shared/og'
 
 = render 'shared/web_app'

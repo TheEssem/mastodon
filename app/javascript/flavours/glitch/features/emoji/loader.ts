@@ -3,6 +3,8 @@ import type { CompactEmoji, Locale, ShortcodesDataset } from 'emojibase';
 
 import { onceAsyncByArgs } from '@/flavours/glitch/utils/promises';
 
+import { getBaseURL } from '../../initial_state';
+
 import {
   putEmojiData,
   putCustomEmojiData,
@@ -178,7 +180,10 @@ async function fetchAndCheckEtag({
   }
 
   // Use location.origin as this script may be loaded from a CDN domain.
-  const url = new URL(path, location.origin);
+  const url = new URL(
+    path,
+    path.startsWith('/api/') ? getBaseURL() : location.origin,
+  );
   const response = await fetch(url, { headers });
 
   // If not modified, return null

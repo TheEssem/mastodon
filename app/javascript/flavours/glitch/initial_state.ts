@@ -61,6 +61,8 @@ interface InitialStateMeta {
   emoji_style?: string;
   wrapstodon?: InitialStateWrapstodon | null;
   default_content_type: string;
+  base_url?: string;
+  standalone?: boolean;
 }
 
 interface IntialStateRole {
@@ -106,6 +108,8 @@ export interface InitialState {
   max_feed_hashtags: number;
   max_reactions: number;
   poll_limits: PollLimits;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  settings: any;
 }
 
 const element = document.getElementById('initial-state');
@@ -117,7 +121,7 @@ const initialPath: string =
   document
     .querySelector('head meta[name=initialPath]')
     ?.getAttribute('content') ?? '';
-export const hasMultiColumnPath: boolean =
+export let hasMultiColumnPath: boolean =
   initialPath === '/' ||
   initialPath === '/getting-started' ||
   initialPath === '/home' ||
@@ -142,50 +146,50 @@ function getMeta<K extends keyof InitialStateMeta>(
   return initialState?.meta[prop];
 }
 
-export const activityApiEnabled = getMeta('activity_api_enabled');
-export const autoPlayGif = getMeta('auto_play_gif');
-export const boostModal = getMeta('boost_modal');
-export const quickBoosting = getMeta('quick_boosting');
-export const deleteModal = getMeta('delete_modal');
-export const missingAltTextModal = getMeta('missing_alt_text_modal');
-export const disableSwiping = getMeta('disable_swiping');
-export const disableHoverCards = getMeta('disable_hover_cards');
-export const disabledAccountId = getMeta('disabled_account_id');
-export const displayMedia = getMeta('display_media');
-export const domain = getMeta('domain');
-export const emojiStyle = getMeta('emoji_style') ?? 'auto';
-export const expandSpoilers = getMeta('expand_spoilers');
-export const forceSingleColumn = !getMeta('advanced_layout');
-export const limitedFederationMode = getMeta('limited_federation_mode');
-export const mascot = getMeta('mascot');
-export const me = getMeta('me');
-export const movedToAccountId = getMeta('moved_to_account_id');
-export const owner = getMeta('owner');
-export const profile_directory = getMeta('profile_directory');
-export const reduceMotion = getMeta('reduce_motion');
-export const registrationsOpen = getMeta('registrations_open');
-export const repository = getMeta('repository');
-export const searchEnabled = getMeta('search_enabled');
-export const trendsEnabled = getMeta('trends_enabled');
-export const showTrends = getMeta('show_trends');
-export const singleUserMode = getMeta('single_user_mode');
-export const source_url = getMeta('source_url');
-export const localLiveFeedAccess = getMeta('local_live_feed_access');
-export const bubbleLiveFeedAccess = getMeta('bubble_live_feed_access');
-export const remoteLiveFeedAccess = getMeta('remote_live_feed_access');
-export const localTopicFeedAccess = getMeta('local_topic_feed_access');
-export const remoteTopicFeedAccess = getMeta('remote_topic_feed_access');
-export const title = getMeta('title');
-export const customAppIcon = getMeta('custom_app_icon');
-export const landingPage = getMeta('landing_page');
-export const useBlurhash = getMeta('use_blurhash');
-export const usePendingItems = getMeta('use_pending_items');
-export const version = getMeta('version');
+export let activityApiEnabled = getMeta('activity_api_enabled');
+export let autoPlayGif = getMeta('auto_play_gif');
+export let boostModal = getMeta('boost_modal');
+export let quickBoosting = getMeta('quick_boosting');
+export let deleteModal = getMeta('delete_modal');
+export let missingAltTextModal = getMeta('missing_alt_text_modal');
+export let disableSwiping = getMeta('disable_swiping');
+export let disableHoverCards = getMeta('disable_hover_cards');
+export let disabledAccountId = getMeta('disabled_account_id');
+export let displayMedia = getMeta('display_media');
+export let domain = getMeta('domain');
+export let emojiStyle = getMeta('emoji_style') ?? 'auto';
+export let expandSpoilers = getMeta('expand_spoilers');
+export let forceSingleColumn = !getMeta('advanced_layout');
+export let limitedFederationMode = getMeta('limited_federation_mode');
+export let mascot = getMeta('mascot');
+export let me = getMeta('me');
+export let movedToAccountId = getMeta('moved_to_account_id');
+export let owner = getMeta('owner');
+export let profile_directory = getMeta('profile_directory');
+export let reduceMotion = getMeta('reduce_motion');
+export let registrationsOpen = getMeta('registrations_open');
+export let repository = getMeta('repository');
+export let searchEnabled = getMeta('search_enabled');
+export let trendsEnabled = getMeta('trends_enabled');
+export let showTrends = getMeta('show_trends');
+export let singleUserMode = getMeta('single_user_mode');
+export let source_url = getMeta('source_url');
+export let localLiveFeedAccess = getMeta('local_live_feed_access');
+export let bubbleLiveFeedAccess = getMeta('bubble_live_feed_access');
+export let remoteLiveFeedAccess = getMeta('remote_live_feed_access');
+export let localTopicFeedAccess = getMeta('local_topic_feed_access');
+export let remoteTopicFeedAccess = getMeta('remote_topic_feed_access');
+export let title = getMeta('title');
+export let customAppIcon = getMeta('custom_app_icon');
+export let landingPage = getMeta('landing_page');
+export let useBlurhash = getMeta('use_blurhash');
+export let usePendingItems = getMeta('use_pending_items');
+export let version = getMeta('version');
 export const criticalUpdatesPending = initialState?.critical_updates_pending;
-export const statusPageUrl = getMeta('status_page_url');
-export const sso_redirect = getMeta('sso_redirect');
-export const termsOfServiceEnabled = getMeta('terms_of_service_enabled');
-export const wrapstodon = getMeta('wrapstodon');
+export let statusPageUrl = getMeta('status_page_url');
+export let sso_redirect = getMeta('sso_redirect');
+export let termsOfServiceEnabled = getMeta('terms_of_service_enabled');
+export let wrapstodon = getMeta('wrapstodon');
 
 const displayNames =
   // Intl.DisplayNames can be undefined in old browsers
@@ -208,9 +212,9 @@ export const languages = initialState?.languages.map((lang) => {
 
 // Glitch-soc-specific settings
 export const maxFeedHashtags = initialState?.max_feed_hashtags ?? 4;
-export const favouriteModal = getMeta('favourite_modal');
+export let favouriteModal = getMeta('favourite_modal');
 export const pollLimits = initialState?.poll_limits;
-export const defaultContentType = getMeta('default_content_type');
+export let defaultContentType = getMeta('default_content_type');
 
 export function getAccessToken(): string | undefined {
   return getMeta('access_token');
@@ -218,4 +222,75 @@ export function getAccessToken(): string | undefined {
 
 // Chuckya-specific settings
 export const maxReactions = initialState?.max_reactions ?? 1;
-export const visibleReactions = getMeta('visible_reactions');
+export let visibleReactions = getMeta('visible_reactions');
+export let standalone = getMeta('standalone');
+
+export function getBaseURL() {
+  return getMeta('base_url');
+}
+
+export function loadMetaState() {
+  activityApiEnabled = getMeta('activity_api_enabled');
+  autoPlayGif = getMeta('auto_play_gif');
+  boostModal = getMeta('boost_modal');
+  quickBoosting = getMeta('quick_boosting');
+  deleteModal = getMeta('delete_modal');
+  missingAltTextModal = getMeta('missing_alt_text_modal');
+  disableSwiping = getMeta('disable_swiping');
+  disableHoverCards = getMeta('disable_hover_cards');
+  disabledAccountId = getMeta('disabled_account_id');
+  displayMedia = getMeta('display_media');
+  domain = getMeta('domain');
+  emojiStyle = getMeta('emoji_style') ?? 'auto';
+  expandSpoilers = getMeta('expand_spoilers');
+  forceSingleColumn = !getMeta('advanced_layout');
+  limitedFederationMode = getMeta('limited_federation_mode');
+  mascot = getMeta('mascot');
+  me = getMeta('me');
+  movedToAccountId = getMeta('moved_to_account_id');
+  owner = getMeta('owner');
+  profile_directory = getMeta('profile_directory');
+  reduceMotion = getMeta('reduce_motion');
+  registrationsOpen = getMeta('registrations_open');
+  repository = getMeta('repository');
+  searchEnabled = getMeta('search_enabled');
+  trendsEnabled = getMeta('trends_enabled');
+  showTrends = getMeta('show_trends');
+  singleUserMode = getMeta('single_user_mode');
+  source_url = getMeta('source_url');
+  localLiveFeedAccess = getMeta('local_live_feed_access');
+  bubbleLiveFeedAccess = getMeta('bubble_live_feed_access');
+  remoteLiveFeedAccess = getMeta('remote_live_feed_access');
+  localTopicFeedAccess = getMeta('local_topic_feed_access');
+  remoteTopicFeedAccess = getMeta('remote_topic_feed_access');
+  title = getMeta('title');
+  customAppIcon = getMeta('custom_app_icon');
+  landingPage = getMeta('landing_page');
+  useBlurhash = getMeta('use_blurhash');
+  usePendingItems = getMeta('use_pending_items');
+  version = getMeta('version');
+  statusPageUrl = getMeta('status_page_url');
+  sso_redirect = getMeta('sso_redirect');
+  termsOfServiceEnabled = getMeta('terms_of_service_enabled');
+  wrapstodon = getMeta('wrapstodon');
+
+  // glitch
+  favouriteModal = getMeta('favourite_modal');
+  defaultContentType = getMeta('default_content_type');
+
+  // chuckya
+  visibleReactions = getMeta('visible_reactions');
+  standalone = getMeta('standalone');
+
+  if (standalone) {
+    const initialPath =
+      document
+        .querySelector('head meta[name=initialPath]')
+        ?.getAttribute('content') ?? '';
+    hasMultiColumnPath =
+      initialPath === '/' ||
+      initialPath === '/getting-started' ||
+      initialPath === '/home' ||
+      initialPath.startsWith('/deck');
+  }
+}

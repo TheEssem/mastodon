@@ -90,6 +90,7 @@ import {
   AccountEdit,
   AccountEditFeaturedTags,
   Quotes,
+  StandaloneLogin,
 } from './util/async-components';
 import { ColumnsContextProvider } from './util/columns_context';
 import { focusColumn, getFocusedItemIndex, focusItemSibling, focusFirstItem, getFocusedColumnIndex, focusFirstVisibleItemInColumn } from './util/focusUtils';
@@ -222,6 +223,7 @@ class SwitchingColumnsArea extends PureComponent {
               : null
             }
 
+            <WrappedRoute path='/login' component={StandaloneLogin} content={children} />
             <WrappedRoute path='/getting-started' component={GettingStarted} content={children} />
             <WrappedRoute path='/keyboard-shortcuts' component={KeyboardShortcuts} content={children} />
             <WrappedRoute path='/about' component={About} content={children} />

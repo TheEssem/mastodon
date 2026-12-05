@@ -174,9 +174,9 @@ module ApplicationHelper
   def html_classes
     output = []
     output << content_for(:html_classes)
-    output << 'system-font' if current_account&.user&.setting_system_font_ui
-    output << 'custom-scrollbars' unless current_account&.user&.setting_system_scrollbars_ui
-    output << (current_account&.user&.setting_reduce_motion ? 'reduce-motion' : 'no-reduce-motion')
+    output << 'system-font' if !Rails.configuration.x.standalone_build && current_account&.user&.setting_system_font_ui
+    output << 'custom-scrollbars' unless !Rails.configuration.x.standalone_build && current_account&.user&.setting_system_scrollbars_ui
+    output << (!Rails.configuration.x.standalone_build && current_account&.user&.setting_reduce_motion ? 'reduce-motion' : 'no-reduce-motion')
     output << 'rtl' if locale_direction == 'rtl'
     output.compact_blank.join(' ')
   end
@@ -215,21 +215,25 @@ module ApplicationHelper
     }
 
     permit_visibilities = %w(public unlisted private direct)
-    default_privacy     = current_account&.user&.setting_default_privacy
-    permit_visibilities.shift(permit_visibilities.index(default_privacy) + 1) if default_privacy.present?
+    unless Rails.configuration.x.standalone_build
+      default_privacy = current_account&.user&.setting_default_privacy
+      permit_visibilities.shift(permit_visibilities.index(default_privacy) + 1) if default_privacy.present?
+    end
     state_params[:visibility] = params[:visibility] if permit_visibilities.include? params[:visibility]
 
-    if user_signed_in? && current_user.functional?
-      state_params[:settings]          = state_params[:settings].merge(Web::Setting.find_by(user: current_user)&.data || {})
-      state_params[:push_subscription] = current_account.user.web_push_subscription(current_session)
-      state_params[:current_account]   = current_account
-      state_params[:token]             = current_session.token
-      state_params[:admin]             = Account.find_local(Setting.site_contact_username.strip.gsub(/\A@/, ''))
-    end
+    unless Rails.configuration.x.standalone_build
+      if user_signed_in? && current_user.functional?
+        state_params[:settings]          = state_params[:settings].merge(Web::Setting.find_by(user: current_user)&.data || {})
+        state_params[:push_subscription] = current_account.user.web_push_subscription(current_session)
+        state_params[:current_account]   = current_account
+        state_params[:token]             = current_session.token
+        state_params[:admin]             = Account.find_local(Setting.site_contact_username.strip.gsub(/\A@/, ''))
+      end
 
-    if user_signed_in? && !current_user.functional?
-      state_params[:disabled_account] = current_account
-      state_params[:moved_to_account] = current_account.moved_to_account
+      if user_signed_in? && !current_user.functional?
+        state_params[:disabled_account] = current_account
+        state_params[:moved_to_account] = current_account.moved_to_account
+      end
     end
 
     state_params[:owner] = Account.local.without_suspended.without_internal.first if single_user_mode?
@@ -237,6 +241,18 @@ module ApplicationHelper
     json = ActiveModelSerializers::SerializableResource.new(InitialStatePresenter.new(state_params), serializer: InitialStateSerializer).to_json
     # rubocop:disable-next Rails/OutputSafety
     content_tag(:script, json_escape(json).html_safe, id: 'initial-state', type: 'application/json')
+  end
+
+  def render_skins
+    json = Themes.instance.skins_for('glitch').map do |skin|
+      {
+        value: skin,
+        message: I18n.t("skins.glitch.#{skin}", default: skin),
+      }
+    end.to_json
+
+    # rubocop:disable-next Rails/OutputSafety
+    content_tag(:script, json_escape(json).html_safe, id: 'skins-list', type: 'application/json')
   end
 
   def grouped_scopes(scopes)

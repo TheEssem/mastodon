@@ -7,7 +7,7 @@ import type {
 import { create as createAxiosInstance } from 'axios';
 import LinkHeader from 'http-link-header';
 
-import { getAccessToken } from './initial_state';
+import { getAccessToken, getBaseURL } from './initial_state';
 import ready from './ready';
 
 export const getLinks = (response: AxiosResponse) => {
@@ -98,6 +98,8 @@ export default function api(withAuthorization = true) {
       ...csrfHeader,
       ...(withAuthorization ? authorizationTokenFromInitialState() : {}),
     },
+
+    baseURL: getBaseURL(),
 
     transformResponse: [
       function (data: unknown) {

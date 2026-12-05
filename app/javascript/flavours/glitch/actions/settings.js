@@ -1,6 +1,7 @@
 import { debounce } from 'lodash';
 
 import api from '../api';
+import { standalone } from '../initial_state';
 
 import { showAlertForError } from './alerts';
 
@@ -26,9 +27,14 @@ const debouncedSave = debounce((dispatch, getState) => {
 
   const data = getState().get('settings').filter((_, path) => path !== 'saved').toJS();
 
-  api().put('/api/web/settings', { data })
-    .then(() => dispatch({ type: SETTING_SAVE }))
-    .catch(error => dispatch(showAlertForError(error)));
+  if (standalone) {
+    localStorage.setItem('web_settings', JSON.stringify(data));
+    dispatch({ type: SETTING_SAVE });
+  } else {
+    api().put('/api/web/settings', { data })
+      .then(() => dispatch({ type: SETTING_SAVE }))
+      .catch(error => dispatch(showAlertForError(error)));
+  }
 }, 2000, { leading: true, trailing: true });
 
 export function saveSettings() {

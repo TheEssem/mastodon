@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState, useRef } from 'react';
 import { FormattedMessage, defineMessages, useIntl } from 'react-intl';
 
 import classNames from 'classnames';
+import { Link } from 'react-router-dom';
 
 import { escapeRegExp } from 'lodash';
 import { useDebouncedCallback } from 'use-debounce';
@@ -16,6 +17,7 @@ import {
   domain as localDomain,
   registrationsOpen,
   sso_redirect,
+  standalone,
 } from 'flavours/glitch/initial_state';
 import { useAppSelector, useAppDispatch } from 'flavours/glitch/store';
 
@@ -441,7 +443,14 @@ const InteractionModal: React.FC<{
   let signupButton;
 
   if (sso_redirect) {
-    signupButton = (
+    signupButton = standalone ? (
+      <Link to={sso_redirect} className='link-button'>
+        <FormattedMessage
+          id='sign_in_banner.create_account'
+          defaultMessage='Create account'
+        />
+      </Link>
+    ) : (
       <a href={sso_redirect} data-method='post' className='link-button'>
         <FormattedMessage
           id='sign_in_banner.create_account'

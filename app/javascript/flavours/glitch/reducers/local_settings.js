@@ -44,6 +44,13 @@ const initialState = ImmutableMap({
     visibility: true,
   }),
   show_published_toast: true,
+  skin: 'default',
+  contrast: false,
+  color_scheme: 'auto',
+  system_font: false,
+  custom_scrollbars: true,
+  reduce_motion: false,
+  advanced_layout: false,
 });
 
 const hydrate = (state, localSettings) => state.mergeDeep(localSettings);

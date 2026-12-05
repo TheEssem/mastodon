@@ -74,6 +74,8 @@ class Setting < ApplicationRecord
 
     def [](key)
       Rails.cache.fetch(cache_key(key)) do
+        return default_settings[key] if Rails.configuration.x.standalone_build && !ActiveRecord::Base.connection.database_exists?
+
         db_val = find_by(var: key)
         db_val ? db_val.value : default_settings[key]
       end

@@ -1,12 +1,17 @@
 - content_for :body_classes, 'app-body'
 - content_for :header_tags do
-  - if user_signed_in?
-    %meta{ name: 'initialPath', content: request.path }
+  - unless Rails.configuration.x.standalone_build
+    - if user_signed_in?
+      %meta{ name: 'initialPath', content: request.path }
 
-  %meta{ name: 'applicationServerKey', content: Rails.configuration.x.vapid.public_key }
+    %meta{ name: 'applicationServerKey', content: Rails.configuration.x.vapid.public_key }
 
   = render_initial_state
-  = flavoured_vite_typescript_tag 'application.ts', crossorigin: 'anonymous'
+  - if Rails.configuration.x.standalone_build
+    = render_skins
+    = flavoured_vite_typescript_tag 'standalone.ts', crossorigin: 'anonymous'
+  - else
+    = flavoured_vite_typescript_tag 'application.ts', crossorigin: 'anonymous'
 
 .notranslate.app-holder#mastodon{ data: { props: default_props.to_json } }
   %noscript
